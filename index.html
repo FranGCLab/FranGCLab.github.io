@@ -5,51 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FranGC Lab — Herramientas de ingeniería civil</title>
 <meta name="description" content="Herramientas de cálculo de ingeniería civil en línea.">
-<style>
-  :root {
-    --fondo: #f4f2ee; --panel: #ffffff; --texto: #1c2321; --suave: #5d6965;
-    --borde: #d9d5cc; --acento: #0f6b57; --acento-claro: #e3f0ec;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--fondo); color: var(--texto); line-height: 1.55; }
-  a { color: inherit; text-decoration: none; }
-  .ancho { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-
-  header { background: var(--panel); border-bottom: 1px solid var(--borde); }
-  header .ancho { display: flex; justify-content: space-between; align-items: center; min-height: 64px; flex-wrap: wrap; gap: 8px; }
-  .marca { font-weight: 800; font-size: 1.25rem; }
-  .marca span { color: var(--acento); }
-  nav { display: flex; gap: 24px; font-weight: 600; font-size: .95rem; }
-  nav a:hover { color: var(--acento); }
-
-  .portada { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
-  h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.15; margin-bottom: 16px; }
-  h1 em { font-style: normal; color: var(--acento); }
-  .portada p { color: var(--suave); font-size: 1.1rem; margin-bottom: 28px; }
-  .boton { display: inline-block; background: var(--acento); color: #fff; font-weight: 700; padding: 12px 22px; border-radius: 6px; }
-  .boton:hover { filter: brightness(1.12); }
-  .lamina { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 16px; }
-  .lamina img { width: 100%; height: auto; display: block; border-radius: 6px; }
-  .lamina small { display: block; text-align: center; color: var(--suave); margin-top: 8px; }
-
-  section.ancho { padding-top: 32px; padding-bottom: 32px; }
-  h2 { font-size: 1.5rem; margin-bottom: 18px; }
-  .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
-  .tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-  .tarjeta .area { font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
-  .tarjeta h3 { font-size: 1.15rem; }
-  .tarjeta p { color: var(--suave); font-size: .95rem; flex: 1; }
-  .estado { font-weight: 700; font-size: .9rem; color: var(--suave); }
-  a.tarjeta { border-color: var(--acento); background: var(--acento-claro); transition: transform .15s; }
-  a.tarjeta:hover { transform: translateY(-3px); }
-  a.tarjeta .estado { color: var(--acento); }
-
-  .sobre { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 24px; }
-  footer { color: var(--suave); font-size: .9rem; text-align: center; padding: 32px 20px; }
-
-  @media (max-width: 760px) { .portada { grid-template-columns: 1fr; padding-top: 32px; } }
-</style>
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
@@ -114,7 +70,9 @@
   </section>
 </main>
 
-<footer>FranGC Lab · Ayacucho, Perú · 2026<br>Herramientas de apoyo académico: verifica siempre los resultados.</footer>
+<footer>FranGC Lab · Ayacucho, Perú · <span id="anio">2026</span><br>Herramientas de apoyo académico: verifica siempre los resultados.</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
