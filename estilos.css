@@ -121,7 +121,7 @@ footer { background: #000; border-top: 1px solid #2c2c2c; }
 
 /* Página Sobre mí */
 .pagina { border-top: 0; min-height: calc(100vh - 220px); display: flex; align-items: center; }
-.pagina .sobre { width: 100%; }
+.pagina .sobre { width: 100%; font-family: Cambria, Georgia, serif; }
 .pagina h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
 nav a[aria-current="page"] { color: #34c29f; }
 
