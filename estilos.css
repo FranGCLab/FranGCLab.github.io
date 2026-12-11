@@ -18,7 +18,7 @@ header .ancho { display: flex; justify-content: space-between; align-items: cent
 .marca svg { width: 32px; height: 32px; flex: none; }
 .marca rect { fill: var(--acento); }
 .marca path { stroke: #fff; stroke-width: 2; fill: none; }
-.marca span { color: var(--acento); margin-left: -3px; }
+.marca span { color: var(--acento); margin-left: -8px; }
 nav { display: flex; gap: 28px; font-weight: 600; font-size: .95rem; white-space: nowrap; }
 nav a:hover { color: var(--acento); }
 
