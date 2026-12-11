@@ -47,6 +47,13 @@ th{background:#edf3f9;color:#193a5f}td,th{border-bottom-color:#dce5ee}
 .nava-barra a{color:#0a2240;text-decoration:none}.nava-barra a span{color:#0f6b57}
 .nava-barra .volver{background:#0f6b57;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px}
 @media print{.nava-barra{display:none!important}}
+/* Fondo exterior gris oscuro (solo en pantalla, no al imprimir) */
+@media screen{
+:root,body{background:#3b3838}
+.nava-barra a{color:#fff}.nava-barra a span{color:#34c29f}
+footer{color:#d9d6d6!important}
+#status:not(:empty){background:#fff;padding:10px 14px;border-radius:8px}
+}
 </style>
 <div class="nava-barra"><a href="index.html">Nava<span>Ingenieria</span></a><a class="volver" href="index.html#apps">← Volver a las apps</a></div><script>
 // Guarda los proyectos en este navegador (reemplaza a Google Sheets)
