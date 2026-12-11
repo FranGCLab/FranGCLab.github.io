@@ -119,6 +119,12 @@ footer { background: #000; border-top: 1px solid #2c2c2c; }
   50% { transform: scale(.8); opacity: .55; }
 }
 
+/* Página Sobre mí */
+.pagina { border-top: 0; min-height: calc(100vh - 220px); display: flex; align-items: center; }
+.pagina .sobre { width: 100%; }
+.pagina h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+nav a[aria-current="page"] { color: #34c29f; }
+
 @media (max-width: 760px) {
   .portada { background-position: center; }
   .portada .ancho { padding-top: 48px; padding-bottom: 64px; }
