@@ -15,9 +15,7 @@ header { position: sticky; top: 0; z-index: 10; background: rgba(255, 255, 255, 
 header.sombra { box-shadow: 0 6px 20px rgba(11, 31, 28, .12); }
 header .ancho { display: flex; justify-content: space-between; align-items: center; min-height: 68px; gap: 16px; }
 .marca { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; white-space: nowrap; }
-.marca svg { width: 32px; height: 32px; flex: none; }
-.marca rect { fill: var(--acento); }
-.marca path { stroke: #fff; stroke-width: 2; fill: none; }
+.marca .logo { height: 52px; width: auto; flex: none; }
 .marca span { color: var(--acento); margin-left: -8px; }
 nav { display: flex; gap: 28px; font-weight: 600; font-size: .95rem; white-space: nowrap; }
 nav a:hover { color: var(--acento); }
