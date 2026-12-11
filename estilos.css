@@ -75,6 +75,14 @@ footer { background: var(--oscuro); color: #b8c9c4; text-align: center; padding:
 footer strong { color: #fff; font-size: 1.1rem; }
 footer p { margin: 6px 0 12px; }
 
+/* Fondo negro en Apps y Sobre mí */
+body { background: #000; }
+#apps, #sobre { --panel: #141414; --texto: #f2f2f2; --suave: #a8b0ae; --borde: #2c2c2c; --acento: #34c29f; --acento-claro: #10332b; color: var(--texto); }
+.banda { background: #000; }
+#apps .icono, #apps .estado { background: #242424; }
+#apps .activa .icono { background: var(--acento-claro); }
+#apps .activa .estado { background: var(--acento); color: #04140f; }
+
 @media (max-width: 760px) {
   .portada { background-position: center; }
   .portada .ancho { padding-top: 48px; padding-bottom: 64px; }
