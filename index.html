@@ -5,13 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FranGC Lab — Herramientas de ingeniería civil</title>
 <meta name="description" content="Herramientas de cálculo de ingeniería civil en línea.">
+<meta name="theme-color" content="#0b1f1c">
+<meta property="og:title" content="FranGC Lab — Herramientas de ingeniería civil">
+<meta property="og:description" content="Herramientas de cálculo de ingeniería civil en línea.">
+<meta property="og:image" content="https://frangclab.github.io/portada.jpg">
+<meta property="og:url" content="https://frangclab.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6b57'/%3E%3Cpath d='M5 21h22M7 21c2-12 16-12 18 0M12 13v8M20 13v8M16 12v9' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
-<header>
+<header id="cabecera">
   <div class="ancho">
-    <a class="marca" href="#">FranGC <span>Lab</span></a>
+    <a class="marca" href="#inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7"/><path d="M5 21h22M7 21c2-12 16-12 18 0M12 13v8M20 13v8M16 12v9"/></svg>
+      FranGC <span>Lab</span>
+    </a>
     <nav>
       <a href="#apps">Apps</a>
       <a href="#sobre">Sobre mí</a>
@@ -20,40 +29,55 @@
 </header>
 
 <main>
-  <div class="ancho portada">
-    <div>
+  <div class="portada" id="inicio" role="img" aria-label="Puente de concreto sobre un río andino, edificio en construcción con grúa y equipos de topografía">
+    <div class="ancho">
+      <p class="antetitulo">Ayacucho, Perú</p>
       <h1>Herramientas de <em>ingeniería civil</em> en línea</h1>
-      <p>Calculadoras para estudiar, verificar y diseñar, directo desde el navegador.</p>
-      <a class="boton" href="#apps">Ver las apps →</a>
+      <p class="entrada">Calculadoras para estudiar, verificar y diseñar, directo desde el navegador.</p>
+      <div class="acciones">
+        <a class="boton" href="#apps">Ver las apps →</a>
+        <a class="boton contorno" href="#sobre">Sobre mí</a>
+      </div>
     </div>
-    <figure class="lamina">
-      <img src="portada.jpg" width="1024" height="768" alt="Puente de concreto sobre un r&iacute;o andino, edificio en construcci&oacute;n con gr&uacute;a y equipos de topograf&iacute;a">
-      <small>Edificaciones &middot; Construcci&oacute;n &middot; Puentes &middot; Hidr&aacute;ulica &middot; Topograf&iacute;a</small>
-    </figure>
   </div>
 
+  <ul class="franja ancho">
+    <li>Edificaciones</li>
+    <li>Construcción</li>
+    <li>Puentes</li>
+    <li>Hidráulica</li>
+    <li>Topografía</li>
+  </ul>
+
   <section class="ancho" id="apps">
-    <h2>Apps de cálculo</h2>
+    <div class="titulo">
+      <h2>Apps de cálculo</h2>
+      <p>Una colección que va creciendo, pensada para cursos y proyectos de ingeniería civil.</p>
+    </div>
     <div class="rejilla">
-      <a class="tarjeta" href="https://script.google.com/macros/s/AKfycbzqigT4HZg7KMLaVLSb18VF5CmBVpZHV6GxKeU1l_od_k7WFBLUg7fesXaeG6YUZvUv/exec" target="_blank" rel="noopener">
+      <a class="tarjeta activa" href="https://script.google.com/macros/s/AKfycbzqigT4HZg7KMLaVLSb18VF5CmBVpZHV6GxKeU1l_od_k7WFBLUg7fesXaeG6YUZvUv/exec" target="_blank" rel="noopener">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9"/></svg>
         <span class="area">Concreto</span>
         <h3>Diseño de mezclas</h3>
         <p>Sistema de diseño de mezclas de concreto.</p>
         <span class="estado">Abrir app →</span>
       </a>
       <div class="tarjeta">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v4H3zM6 11l-2 6h4zM18 11l-2 6h4z"/></svg>
         <span class="area">Concreto armado</span>
         <h3>Vigas</h3>
         <p>Diseño por flexión y cortante.</p>
         <span class="estado">Próximamente</span>
       </div>
       <div class="tarjeta">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v10h-4zM6 13h12v3H6zM3 16h18v4H3z"/></svg>
         <span class="area">Cimentaciones</span>
         <h3>Zapatas</h3>
         <p>Dimensionamiento de zapatas aisladas.</p>
         <span class="estado">Próximamente</span>
       </div>
       <div class="tarjeta">
+        <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V4h12v17M16 10h4v11M2 21h20M8 8h4M8 12h4M8 16h4"/></svg>
         <span class="area">Estructuras</span>
         <h3>Metrado de cargas</h3>
         <p>Cargas muertas y vivas según la norma E.020.</p>
@@ -62,15 +86,28 @@
     </div>
   </section>
 
-  <section class="ancho" id="sobre">
-    <h2>Sobre mí</h2>
-    <div class="sobre">
-      <p>Soy Franklin, estudiante de Ingeniería Civil en la Universidad Nacional de San Cristóbal de Huamanga (Ayacucho, Perú). En FranGC Lab reúno las herramientas de cálculo que voy creando.</p>
+  <section class="banda" id="sobre">
+    <div class="ancho sobre">
+      <div>
+        <h2>Sobre mí</h2>
+        <p>Soy Franklin, estudiante de Ingeniería Civil en la Universidad Nacional de San Cristóbal de Huamanga (Ayacucho, Perú). En FranGC Lab reúno las herramientas de cálculo que voy creando.</p>
+      </div>
+      <dl>
+        <div><dt>Carrera</dt><dd>Ingeniería Civil</dd></div>
+        <div><dt>Universidad</dt><dd>UNSCH</dd></div>
+        <div><dt>Ubicación</dt><dd>Ayacucho, Perú</dd></div>
+      </dl>
     </div>
   </section>
 </main>
 
-<footer>FranGC Lab · Ayacucho, Perú · <span id="anio">2026</span><br>Herramientas de apoyo académico: verifica siempre los resultados.</footer>
+<footer>
+  <div class="ancho">
+    <strong>FranGC Lab</strong>
+    <p>Herramientas de apoyo académico: verifica siempre los resultados.</p>
+    <small>© <span id="anio">2026</span> · Ayacucho, Perú</small>
+  </div>
+</footer>
 
 <script src="script.js"></script>
 
