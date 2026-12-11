@@ -83,6 +83,12 @@ body { background: #000; }
 #apps .activa .icono { background: var(--acento-claro); }
 #apps .activa .estado { background: var(--acento); color: #04140f; }
 
+/* Fondo negro en el menú, la franja y el pie */
+header { background: rgba(0, 0, 0, .92); border-bottom-color: #2c2c2c; color: #f2f2f2; }
+header .marca span, header nav a:hover { color: #34c29f; }
+.franja li { background: #141414; color: #f2f2f2; border-bottom-color: #34c29f; }
+footer { background: #000; border-top: 1px solid #2c2c2c; }
+
 @media (max-width: 760px) {
   .portada { background-position: center; }
   .portada .ancho { padding-top: 48px; padding-bottom: 64px; }
