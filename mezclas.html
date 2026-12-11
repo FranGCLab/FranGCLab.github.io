@@ -1,0 +1,1009 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sistema de Diseño de Mezclas</title><style>:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#162b40;background:#f2f6fa}*{box-sizing:border-box}body{margin:0}header{background:#102a43;color:white;padding:23px max(22px,calc((100vw - 1100px)/2))}header h1{margin:0;font-size:24px}header p{margin:7px 0 0;color:#cbd9e5}main{max-width:1100px;margin:26px auto;padding:0 18px}.notice{background:#eaf4ff;border-left:4px solid #2579bb;padding:14px 18px;border-radius:8px;margin-bottom:20px}section{background:white;border:1px solid #dce5ee;border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 3px 14px #122a4310}h2{font-size:19px;margin:0 0 20px;color:#153f60}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.field label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid #bacbd9;border-radius:7px;background:#fff;font-size:14px;color:#1b3247}.field small{color:#6b7e8d}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}button{background:#126ba5;border:0;border-radius:8px;padding:12px 17px;color:white;font-weight:650;cursor:pointer}button.secondary{background:#e4edf4;color:#21465e}button:hover{filter:brightness(.94)}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e4ebf1;padding:11px;text-align:left}th{background:#eff5fa;font-size:13px}td input{width:100%;min-width:85px;border:1px solid #cad8e2;border-radius:6px;padding:9px}td:first-child{font-weight:600}.scroll{overflow:auto}#status{font-weight:600;min-height:22px}footer{text-align:center;padding:22px;color:#6b7e8d;font-size:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:20px}section{padding:16px}}@media print{.actions,.notice{display:none}section{break-inside:avoid}body{background:white}}
+/* DISEÑO INSTITUCIONAL UNSCH - conserva las funciones de cálculo */
+:root{color:#15243b;background:#d8e0ea;font-family:Inter,'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(145deg,#d7e0eb 0%,#e5ebf3 52%,#d8e1ec 100%);min-height:100vh;color:#15243b}
+header{max-width:1140px;margin:16px auto 0;padding:18px 26px;background:#0a2240;color:#fff;border:1px solid #0a2240;border-radius:18px;box-shadow:0 7px 24px #1b335026}
+.brand-heading{display:flex;align-items:center;gap:24px}
+.brand-heading img{width:96px;height:96px;object-fit:contain;flex-shrink:0;background:#fff;border-radius:50%;border-right:0;padding:6px;box-sizing:border-box}
+header h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.5px;font-weight:800;color:#fff}
+header p{color:#a9c3de;font-size:15px;line-height:1.5}
+main{max-width:1140px;margin:22px auto;padding:0 16px}
+.notice{background:#f7fbff;border-left:4px solid #1681e3;border-radius:12px;box-shadow:0 3px 12px #1b335015;color:#172b46;padding:17px 20px}
+section{background:#fff;border:1px solid #d2dce8;border-radius:18px;padding:26px;margin:22px 0;box-shadow:0 7px 23px #1b335018}
+h2{color:#103c79;font-size:20px;font-weight:750}
+.grid{gap:18px 24px}
+.field label{font-size:13px;color:#15243b;font-weight:700}
+.field input,.field select,td input{background:#fff!important;border:1px solid #aabbd0;border-radius:9px;color:#182c45;min-height:44px;box-shadow:0 1px 2px #203c5b0a;transition:border-color .15s,box-shadow .15s}
+.field input:focus,.field select:focus,td input:focus{outline:none;border-color:#1876d2;box-shadow:0 0 0 3px #1876d225}
+.field input[readonly]{background:#f4f7fb!important;color:#52647a}
+.field select:disabled{background:#e6eaf0!important;color:#8a97a8;cursor:not-allowed;box-shadow:none}
+button{background:#126ba5;border-radius:9px;padding:12px 18px;box-shadow:0 2px 4px #153e5c1a}
+button.secondary{background:#e8f0f8;color:#19426d}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible{outline:3px solid #8dbdf2;outline-offset:2px}
+th{background:#edf3f9;color:#193a5f}td,th{border-bottom-color:#dce5ee}
+#status,#cloudStatus{line-height:1.5}
+.report .cover{border-bottom-color:#176ab0}.report h3{color:#104a80}.report .mathline{background:#f0f5fa}
+.report .cover-logo{display:block;object-fit:contain;width:88px;height:88px;margin:0 auto 12px}
+@media(max-width:760px){header{margin:8px 10px 0;padding:16px}.brand-heading{gap:12px}.brand-heading img{width:60px;height:60px;padding-right:10px}header h1{font-size:20px}header p{font-size:12px}section{padding:17px}.grid{grid-template-columns:1fr}}
+@media print{body{background:#fff!important}header{display:none!important}section{box-shadow:none!important}.report .cover-logo{width:82px;height:82px}#memoria{border:0!important}}
+/* PANTALLA INICIAL: SELECCIÓN DE MÉTODO */
+#metodoScreen .ms-intro{color:#52647a;margin:-8px 0 20px;line-height:1.55}
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.method-card{display:flex;flex-direction:column;align-items:flex-start;gap:10px;text-align:left;background:#fff;color:#15243b;border:1.5px solid #c9d6e4;border-radius:14px;padding:22px;box-shadow:0 3px 12px #1b335012;font-weight:400;font-family:inherit;transition:border-color .15s,box-shadow .15s,transform .15s}
+.method-card:hover{filter:none;border-color:#1876d2;box-shadow:0 8px 22px #1876d226;transform:translateY(-2px)}
+.method-card.active{border-color:#1876d2;box-shadow:0 0 0 3px #1876d225}
+.method-card .mc-tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#1876d2;font-weight:700}
+.method-card strong{font-size:18px;color:#0a2240;line-height:1.3}
+.method-card .mc-desc{font-size:14px;color:#3d5268;line-height:1.55}
+.method-card .mc-req{margin-top:auto;font-size:12px;color:#193a5f;background:#edf3f9;border-radius:6px;padding:6px 10px}
+.method-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid #d2dce8;border-radius:14px;padding:14px 20px;box-shadow:0 3px 12px #1b335012;margin-top:22px}
+.method-bar span{font-size:14px;color:#3d5268}.method-bar strong{color:#0a2240}
+.report .t18-sel td{background:#eaf3fc;font-weight:700}
+@media(max-width:760px){.method-grid{grid-template-columns:1fr}}
+@media print{#metodoScreen,.method-bar{display:none!important}}
+</style></head><body><style>
+.nava-barra{max-width:1140px;margin:12px auto 0;padding:0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.nava-barra a{color:#0a2240;text-decoration:none}.nava-barra a span{color:#0f6b57}
+.nava-barra .volver{background:#0f6b57;color:#fff;padding:9px 16px;border-radius:8px;font-size:14px}
+@media print{.nava-barra{display:none!important}}
+</style>
+<div class="nava-barra"><a href="index.html">Nava<span>Ingenieria</span></a><a class="volver" href="index.html#apps">← Volver a las apps</a></div><script>
+// Guarda los proyectos en este navegador (reemplaza a Google Sheets)
+(function(){
+ const CLAVE='navaingenieria_mezclas';
+ const leer=()=>JSON.parse(localStorage.getItem(CLAVE)||'[]');
+ const api={
+  listProjects:()=>leer().map(p=>({id:p.id,name:p.name,updatedAt:p.updatedAt})).reverse(),
+  getProject:id=>{const p=leer().find(x=>x.id===id);if(!p)throw Error('Proyecto no encontrado.');return p;},
+  saveProject:q=>{const l=leer(),i=l.findIndex(x=>x.id===q.id);
+   const p={id:i>=0?q.id:Date.now().toString(36),name:q.name,data:q.data,updatedAt:new Date().toLocaleString('es-PE')};
+   if(i>=0)l[i]=p;else l.push(p);localStorage.setItem(CLAVE,JSON.stringify(l));return p;}
+ };
+ function ejecutor(ok,mal){
+  const r={withSuccessHandler:f=>ejecutor(f,mal),withFailureHandler:f=>ejecutor(ok,f)};
+  Object.keys(api).forEach(n=>r[n]=a=>{let x;try{x=api[n](a);}catch(e){mal(e);return;}ok(x);});
+  return r;
+ }
+ window.google={script:{get run(){return ejecutor(()=>{},()=>{});}}};
+})();
+</script><header><div class="brand-heading"><img src="data:image/jpeg;base64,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" alt="Logotipo de Ingeniería Civil UNSCH"><div><h1>SISTEMA DE DISEÑO DE MEZCLAS</h1><p id="metodoSub">Seleccione el método de diseño · Tablas de Rivva López</p></div></div></header><main><section id="metodoScreen"><h2>Seleccione el método de diseño</h2><p class="ms-intro">Todos los métodos parten de la resistencia requerida, el asentamiento y el aire, y corrigen por humedad. Se diferencian en cómo determinan el agua, la relación a/c y el reparto entre agregado fino y grueso.</p><div class="method-grid"><button type="button" class="method-card" data-metodo="aci"><span class="mc-tag">Método 1</span><strong>Método ACI 211</strong><span class="mc-desc">El agregado grueso se obtiene del volumen b/b₀ según el TMN y el módulo de finura del agregado fino; el agregado fino completa el volumen absoluto.</span><span class="mc-req">Requiere el PUC seco del agregado grueso</span></button><button type="button" class="method-card" data-metodo="mf"><span class="mc-tag">Método 2</span><strong>Método del Módulo de Fineza de la Combinación de Agregados</strong><span class="mc-desc">El volumen total de agregados se reparte según el módulo de fineza de la combinación (Tabla 18), interpolado por TMN y bolsas de cemento por m³.</span><span class="mc-req">Requiere los módulos de fineza del agregado fino y del grueso</span></button><button type="button" class="method-card" data-metodo="fib"><span class="mc-tag">Método 3</span><strong>Concreto con fibras de plástico reciclado (HDPE · LDPE · PP)</strong><span class="mc-desc">Diseño base por ACI 211 o por módulo de fineza, con adición de fibra de polímero reciclado al 1 % del peso del cemento (dosificación óptima de Molina, UNSCH 2025). Estima slump, exudado, f'c, módulo de rotura y tracción.</span><span class="mc-req">Requiere el tipo de fibra y los datos del método base</span></button></div></section><div class="notice" id="metodoNotice" style="font-weight:700;font-style:italic" hidden>Motor ACI 211 basado en las fórmulas y tablas del archivo adjunto. Validación técnica obligatoria antes de uso en obra.</div><form id="form" hidden><div class="method-bar"><span>Método seleccionado: <strong id="metodoNombre">Método ACI 211</strong></span><button type="button" class="secondary" id="cambiarMetodo">Cambiar método</button></div><input type="hidden" name="metodo" id="metodoInput" value="aci"><section><h2>01 · Identificación y criterios de diseño</h2><div class="grid"><div class="field"><label>Nombre del proyecto</label><input name="proyecto" value="Diseño de mezcla de concreto" required></div><div class="field"><label>Solicitante</label><input name="solicitante" maxlength="160" placeholder="Persona o entidad solicitante"></div><div class="field"><label>Fecha del informe</label><input name="fecha_informe" id="fechaInforme" type="date"></div><div class="field"><label>Logo de la portada (opcional)</label><input id="logoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"><small id="logoHint">Si no carga uno, se usa el logo institucional.</small></div><div class="field"><label>Elemento estructural</label><select name="elemento"><option>Vigas y columnas</option><option>Zapatas</option><option>Losas</option><option>Muros</option><option>Otro</option></select></div><div class="field"><label>Resistencia f'c (kgf/cm²)</label><input name="fc" type="number" min="1" step="any" value="245" required></div><div class="field"><label>Desviación estándar s (kgf/cm²)</label><input name="s" type="number" min="0" step="any" value="27"></div><div class="field"><label>Número de ensayos n</label><input name="n" type="number" min="0" step="1" value="22"></div><div class="field"><label>Criterio para f'cr</label><select name="criterio"><option>Rivva adjunto</option></select></div><div class="field"><label>Redondeo de f'cr</label><select name="redondeo"><option>Sin redondeo</option><option>Al entero superior</option></select></div><div class="field"><label>Asentamiento · Por trabajabilidad (Tabla N°3)</label><select id="asentTrab" name="asent_trab"><option value="">— Seleccione —</option><option value="seca" data-in="2">Seca: 0" a 2" (usa 2")</option><option value="plastica" data-in="4" selected>Plástica: 3" a 4" (usa 4")</option><option value="fluida" data-in="6">Fluida: ≥ 5" (usa 6")</option></select></div><div class="field"><label>Asentamiento · Por tipo de construcción (Tabla N°4)</label><select id="asentConst" name="asent_const" disabled><option value="">— Seleccione —</option><option value="zapatas" data-in="3">Zapatas y muros de cimentación armados (1" – 3")</option><option value="cimsimples" data-in="3">Cimentaciones simples, cajones y subestructuras de muros (1" – 3")</option><option value="vigas" data-in="4">Vigas y muros armados (1" – 4")</option><option value="columnas" data-in="4">Columnas de edificios (1" – 4")</option><option value="losas" data-in="3">Losas y pavimentos (1" – 3")</option><option value="ciclopeo" data-in="2">Concreto ciclópeo (1" – 2")</option></select><button type="button" id="asentClear" style="margin-top:6px;align-self:flex-start;justify-self:start;width:auto;font-size:12px;padding:4px 10px;min-height:0">Limpiar selección</button><input type="hidden" name="asentamiento" id="asentCm" value="10.16"></div><div class="field"><label>Tamaño máximo nominal (pulg)</label><select name="tmn"><option>3/8</option><option>1/2</option><option>3/4</option><option>1</option><option selected>1 1/2</option><option>2</option><option>3</option><option>6</option></select></div><div class="field"><label id="mfLabel">Módulo de finura del agregado fino</label><input name="mf" type="number" min="0" step="any" value="2.8" required><small id="mfHint">Rango de la tabla b/b₀: 2.4 – 3.0.</small></div><div class="field" id="mgWrap" hidden><label>Módulo de fineza del agregado grueso (mg)</label><input name="mg" id="mgInput" type="number" min="0" step="any" value="7.02" required disabled><small>Dato de laboratorio. Se usa en la ecuación 3 (rf).</small></div><div class="field" id="fibBaseWrap" hidden><label>Método base del diseño</label><select name="metodo_base" id="metodoBaseSel" disabled><option value="aci">Método ACI 211</option><option value="mf">Módulo de fineza de la combinación</option></select><small>Calcula cemento, agua y agregados antes de añadir la fibra.</small></div><div class="field" id="fibTipoWrap" hidden><label>Fibra de polímero reciclado (1 % del peso del cemento)</label><select name="fibra_tipo" id="fibraTipoSel" disabled><option value="PP">PP · Polipropileno</option><option value="HDPE">HDPE · Polietileno de alta densidad</option><option value="LDPE">LDPE · Polietileno de baja densidad</option></select><small>Dosis óptima de la tesis: 1 % (0.425 kg por bolsa de 42.5 kg).</small></div><div class="field"><label>Tipo de concreto</label><select name="aire"><option>Sin aire incorporado</option><option>Con aire incorporado</option></select></div><div class="field"><label>Exposición para aire</label><select name="exp_aire"><option>Suave</option><option>Moderada</option><option>Severa</option></select></div><div class="field"><label>Tabla de agua</label><select name="tabla_agua"><option>Tabla 5 general</option><option>Tabla 6 exacto</option><option>Tabla 6 redondeado</option></select></div><div class="field"><label>Peso de bolsa (kg)</label><input name="bolsa" type="number" min="0.01" step="any" value="42.5" required></div><div class="field"><label>Exposición (tabla 11)</label><select name="exposicion"><option>Sin condición especial</option><option>Agua dulce</option><option>Agua de mar</option><option>Aguas cloacales</option><option>Hielo secciones delgadas</option><option>Hielo otros</option><option>Corrosión marina</option><option>Corrosión recubrimiento +15 mm</option></select></div><div class="field"><label>Sulfatos (tabla 12)</label><select name="sulfatos"><option>Despreciable</option><option>Moderado</option><option>Severo</option><option>Muy severo</option></select></div><div class="field"><label>Relación a/c máxima de proyecto (0 = no indicada)</label><input name="ac_max" type="number" min="0" step="any" value="0"></div><div class="field"><label>Capacidad de mezcladora (pie³)</label><select name="capacidad_mezcladora" id="capacidadSel"><option value="7">7 pie³</option><option value="9" selected>9 pie³</option><option value="11">11 pie³</option><option value="otro">Otro (ingresar)</option></select></div><div class="field" id="capacidadOtroWrap" style="display:none"><label>Capacidad personalizada (pie³)</label><input name="capacidad_otro" id="capacidadOtro" type="number" min="0.1" step="any" placeholder="Ej. 6"></div><div class="field"><label>Cantidad de probetas (15 × 30 cm)</label><input name="n_probetas" type="number" min="1" step="1" value="1" required><small>Se calcula con 5 % y 10 % de desperdicio en el reporte.</small></div><div class="field"><label>Metrado de concreto (m³)</label><input name="metrado" type="number" min="0" step="any" value="1" required><small>Volumen de la obra o elemento. Va al reporte con 5 % y 10 % de desperdicio.</small></div></div></section><section><h2>02 · Propiedades de los materiales</h2><div class="scroll"><table><thead><tr><th>Material</th><th>Peso específico (g/cm³)</th><th>PUC seco (kg/m³)</th><th>PUS (kg/m³)</th><th>Humedad (%)</th><th>Absorción (%)</th></tr></thead><tbody id="materials"></tbody></table></div><p style="font-size:13px;color:#627688">Las celdas sin valor en el Excel se dejan vacías. No se interpretan como cero para los cálculos.</p><div class="field" style="max-width:340px"><label>Estado del PUS de los agregados</label><select name="estado_pus"><option>Seco</option><option>Húmedo</option></select></div></section><section id="results"><h2 id="motorTitle">03 · Motor de cálculo ACI 211</h2><div class="actions"><button type="button" id="calculate">Calcular dosificación</button><button type="button" class="secondary" id="printResult">Imprimir resultados</button></div><div id="calcout" aria-live="polite">Ingrese los datos y pulse «Calcular dosificación».</div></section><div class="actions"><button type="button" class="secondary" onclick="window.print()">Imprimir memoria</button></div><p id="status" role="status"></p><section id="cloud"><h2>05 · Mis proyectos</h2><p>Los proyectos se guardan en este navegador y solo se ven desde este equipo.</p><div class="grid"><div class="field"><label>Proyecto guardado</label><select id="projectList"><option value="">Seleccionar proyecto...</option></select></div><div class="field"><label>Identificador</label><input id="projectId" readonly placeholder="Se asigna al guardar"></div><div class="field"><label>Última actualización</label><input id="projectUpdated" readonly placeholder="Sin guardar"></div></div><div class="actions"><button type="button" id="cloudSave">Guardar proyecto</button><button type="button" class="secondary" id="cloudLoad">Recuperar proyecto</button><button type="button" class="secondary" id="cloudNew">Nuevo proyecto</button><button type="button" class="secondary" id="cloudRefresh">Actualizar lista</button></div><p id="cloudStatus" role="status"></p></section></form></main><footer>NavaIngenieria · Resultados sujetos a verificación técnica y ensayos de mezcla</footer><script>const mat=[['Agua potable',1,'','',0,0],['Cemento Portland I',3.15,'','',0,0],['Agregado fino',2.64,'','',6,0.7],['Agregado grueso',2.68,1600,'',2,0.5]];const tbody=document.getElementById('materials');tbody.innerHTML=mat.map((r,i)=>'<tr><td>'+r[0]+'</td>'+r.slice(1).map((v,j)=>'<td><input aria-label="'+r[0]+' '+['peso específico','PUC seco','PUS','humedad','absorción'][j]+'" type="number" min="0" step="any" name="mat_'+i+'_'+j+'" value="'+v+'"></td>').join('')+'</tr>').join('');const form=document.getElementById('form'),status=document.getElementById('status');function data(){const obj=Object.fromEntries(new FormData(form).entries());return {version:'paso-2',fecha:new Date().toISOString(),datos:obj}}function valid(){if(!form.reportValidity())return false;const d=new FormData(form);const sVal=Number(d.get('s')),nVal=Number(d.get('n'));if(sVal>0&&nVal>0&&nVal<15){status.textContent='Aviso: con menos de 15 ensayos, el criterio de Rivva/ACI 211 ignora la desviación estándar y usa el incremento fijo de f’cr automáticamente. Esto ya se aplica en el cálculo; no requiere cambiar ningún campo.';status.style.color='#a45c0b'}return true}/* El almacenamiento se realiza mediante Google Apps Script en la versión 5. */
+(function(){const f=document.getElementById('fechaInforme');if(f&&!f.value){const t=new Date();f.value=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}})();
+document.getElementById('capacidadSel').addEventListener('change',function(){document.getElementById('capacidadOtroWrap').style.display=this.value==='otro'?'':'none';});
+(function(){const t=document.getElementById('asentTrab'),c=document.getElementById('asentConst'),cm=document.getElementById('asentCm');
+ function sync(){const tv=t.value!=='',cv=c.value!=='';c.disabled=tv;t.disabled=cv&&!tv;const sel=tv?t:cv?c:null;
+  cm.value=sel?String(Number(sel.selectedOptions[0].dataset.in)*2.54):'';
+  t.setCustomValidity(sel?'':'Seleccione el asentamiento por trabajabilidad o por tipo de construcción.');}
+ t.addEventListener('change',sync);c.addEventListener('change',sync);
+ document.getElementById('asentClear').addEventListener('click',()=>{t.value='';c.value='';sync();t.dispatchEvent(new Event('input',{bubbles:true}));});
+ // Tras recuperar un proyecto: respeta los desplegables guardados; si no existen (proyectos antiguos), infiere desde el valor en cm
+ window.syncAsent=function(data){data=data||{};t.value=data.asent_trab||'';c.value=t.value?'':(data.asent_const||'');
+  if(t.value===''&&c.value===''&&data.asentamiento){const pulg=Math.round(Number(data.asentamiento)/2.54*100)/100;let o=[...t.options].find(o=>Number(o.dataset.in)===pulg);if(o)t.value=o.value;else{o=[...c.options].find(o=>Number(o.dataset.in)===pulg);if(o)c.value=o.value;}}
+  sync();};
+ sync();})();
+</script>
+<script>
+// Tablas extraídas de «Tablas Rivva» del Excel adjunto; no extrapolar.
+const TMN=['3/8','1/2','3/4','1','1 1/2','2','3','6'];
+const AGUASIN=[[207,199,190,179,166,154,130,113],[228,216,205,193,181,169,145,124],[243,228,216,202,190,178,160,null]];
+const AGUAAIRE=[[181,175,168,160,150,142,122,107],[202,193,184,175,165,157,133,119],[216,205,197,184,174,166,154,null]];
+const AGUATAB6=[[185,212,201,227,230,250],[182,201,197,216,219,238],[170,189,185,204,208,227],[163,182,178,197,197,216],[155,170,170,185,185,204],[148,163,163,178,178,197],[136,151,151,167,163,182]];
+const AIRSIN=[3,2.5,2,1.5,1,.5,.3,.2];
+const AIREXP=[[4.5,6,7.5],[4,5.5,7],[3.5,5,6],[3,4.5,6],[2.5,4.5,5.5],[2,4,5],[1.5,3.5,4.5],[1,3,4]];
+const FCRTABLE=[[150,.8,.71],[200,.7,.61],[250,.62,.53],[300,.55,.46],[350,.48,.4],[400,.43,null],[450,.38,null]];
+const MF=[2.4,2.6,2.8,3];
+const GRUESO=[[.5,.48,.46,.44],[.59,.57,.55,.53],[.66,.64,.62,.60],[.71,.69,.67,.65],[.76,.74,.72,.70],[.78,.76,.74,.72],[.81,.79,.77,.75],[.87,.85,.83,.81]];
+const EXP={'Sin condición especial':1,'Agua dulce':.5,'Agua de mar':.45,'Aguas cloacales':.45,'Hielo secciones delgadas':.45,'Hielo otros':.5,'Corrosión marina':.4,'Corrosión recubrimiento +15 mm':.45};
+const SUL={'Despreciable':[1,0],'Moderado':[.5,280],'Severo':[.45,310],'Muy severo':[.45,310]};
+function interpolate(x,xs,ys){if(x<xs[0]||x>xs[xs.length-1])throw Error('Valor fuera del rango de interpolación: '+x);let k=0;while(k<xs.length-2&&x>xs[k+1])k++;if(!Number.isFinite(ys[k])||!Number.isFinite(ys[k+1]))throw Error('Tabla incompleta para la selección.');return ys[k]+(x-xs[k])*(ys[k+1]-ys[k])/(xs[k+1]-xs[k]);}
+// Tabla 18 · MF de la combinación de agregados. Filas: TMN 3/8"–3" (mismo orden que TMN); columnas: bolsas de cemento por m³.
+const BOLSAS18=[6,7,8,9];
+const TABLA18=[[3.96,4.04,4.11,4.19],[4.46,4.54,4.61,4.69],[4.96,5.04,5.11,5.19],[5.26,5.34,5.41,5.49],[5.56,5.64,5.71,5.79],[5.86,5.94,6.01,6.09],[6.16,6.24,6.31,6.39]];
+const BOLSA_TABLA18=42.5; // la Tabla 18 está expresada en bolsas de 42.5 kg
+function bracket(x,xs){let k=0;while(k<xs.length-2&&x>xs[k+1])k++;return k;}
+// Pasos 1–7 (comunes a ACI 211 y al método del módulo de fineza)
+function calcBase(d){
+ const v=k=>Number(d[k]), req=k=>{if(d[k]===undefined||d[k]===''||!Number.isFinite(v(k)))throw Error('Dato numérico requerido: '+k);return v(k)};
+ const fc=req('fc'),s=d.s===''?0:v('s'),n=d.n===''?0:v('n'),tmn=TMN.indexOf(d.tmn),slump=req('asentamiento');
+ if(fc<=0||s<0||n<0||!Number.isInteger(n)||tmn<0||slump<0)throw Error('Revise f'+String.fromCharCode(39)+'c, s, n, TMN y asentamiento.');
+ const sinAire=d.aire==='Sin aire incorporado';const stats=s>0&&(n===0||n>=15);let factor=1;
+ if(stats&&n>=15)factor=interpolate(Math.min(n,30),[15,20,25,30],[1.16,1.08,1.03,1]);
+ const su=s*factor;let fcr;
+ if(stats)fcr=Math.max(fc+1.34*su,fc+2.33*su-35);
+ else fcr=fc+(fc<210?70:fc<=350?84:98);
+ if(d.redondeo==='Al entero superior')fcr=Math.ceil(fcr);
+ const band=slump>=2.54&&slump<=5.08?0:slump>=7.62&&slump<=10.16?1:slump>=15.24&&slump<=17.78?2:-1;
+ if(band<0)throw Error('Asentamiento fuera de las bandas de las tablas Rivva.');
+ let agua;if(d.tabla_agua==='Tabla 5 general')agua=(sinAire?AGUASIN:AGUAAIRE)[band][tmn];
+ else {if(!sinAire||tmn>6)throw Error('Tabla 6 solo disponible sin aire incorporado y hasta TMN 3 pulgadas.');agua=AGUATAB6[tmn][band*2+(d.tabla_agua==='Tabla 6 redondeado'?0:1)];}
+ if(!Number.isFinite(agua))throw Error('Agua no tabulada para esta combinación.');
+ const aire=sinAire?AIRSIN[tmn]:AIREXP[tmn][['Suave','Moderada','Severa'].indexOf(d.exp_aire)];
+ const maxFcr=sinAire?450:350;if(fcr<150||fcr>maxFcr)throw Error('f'+String.fromCharCode(39)+'cr fuera de la tabla de relación a/c; no se extrapola.');
+ const acRes=interpolate(fcr,FCRTABLE.map(x=>x[0]),FCRTABLE.map(x=>x[sinAire?1:2]));
+ const sulf=SUL[d.sulfatos],exp=EXP[d.exposicion];if(!sulf||!exp)throw Error('Exposición o sulfatos no reconocidos.');
+ if(fc<sulf[1])throw Error('f'+String.fromCharCode(39)+'c inferior al mínimo de la tabla de sulfatos.');
+ const ac=Math.min(acRes,exp,sulf[0],v('ac_max')>0?v('ac_max'):1);
+ if(ac<=0)throw Error('Relación a/c inválida.');
+ const cemento=agua/ac;
+ const bolsa=req('bolsa');if(bolsa<=0)throw Error('El peso de bolsa debe ser positivo.');
+ const m=(i,j)=>req('mat_'+i+'_'+j),gw=m(0,0),gc=m(1,0),gf=m(2,0),gg=m(3,0);
+ const hf=m(2,3),af=m(2,4),hg=m(3,3),ag=m(3,4);
+ if([gw,gc,gf,gg].some(x=>x<=0)||[hf,af,hg,ag].some(x=>x<0))throw Error('Pesos específicos, humedades y absorciones inválidos.');
+ if(Math.abs(gw-1)>1e-8)throw Error('El Excel exige peso específico del agua = 1 kg/L.');
+ return {req,tmn,fcr,factor,su,agua,aire,acRes,ac,cemento,bolsa,gw,gc,gf,gg,hf,af,hg,ag};
+}
+// Corrección por humedad y absorción (común a ambos métodos)
+function corregirHumedad(b,fino,grueso){
+ const finoHum=fino*(1+b.hf/100),gruesoHum=grueso*(1+b.hg/100);
+ const aguaAnadir=b.agua-fino*(b.hf-b.af)/100-grueso*(b.hg-b.ag)/100;
+ if(aguaAnadir<0)throw Error('Agua a añadir negativa. Revise humedad y absorción.');
+ return {finoHum,gruesoHum,aguaAnadir};
+}
+// Método ACI 211: agregado grueso por b/b₀, fino por diferencia de volúmenes
+function calcACI(d){
+ const b=calcBase(d),mf=b.req('mf');
+ if(mf<2.4||mf>3)throw Error('Módulo de finura del agregado fino fuera del rango de la tabla b/b₀ (2.4–3.0).');
+ const puc=b.req('mat_3_1');if(puc<=0)throw Error('PUC seco del agregado grueso inválido.');
+ const vg=interpolate(mf,MF,GRUESO[b.tmn]);const grueso=vg*puc;
+ const volFino=1-(b.agua/(b.gw*1000)+b.aire/100+grueso/(b.gg*1000)+b.cemento/(b.gc*1000));
+ if(volFino<=0)throw Error('Volumen de agregado fino no positivo. Revise los datos.');
+ const fino=volFino*b.gf*1000;
+ return {...b,metodo:'aci',mf,vg,grueso,fino,volFino,...corregirHumedad(b,fino,grueso)};
+}
+// Método del módulo de fineza de la combinación de agregados (pasos 8–13)
+function calcMF(d){
+ const b=calcBase(d),mf=b.req('mf'),mg=b.req('mg');
+ if(mf<=0||mg<=0||mg<=mf)throw Error('Los módulos de fineza deben ser positivos y el del agregado grueso (mg) mayor que el del fino (mf).');
+ if(b.tmn>=TABLA18.length)throw Error('La Tabla 18 solo cubre TMN de 3/8" a 3"; no se extrapola.');
+ // Paso 8: volúmenes absolutos de cemento, agua y aire
+ const vC=b.cemento/(b.gc*1000),vA=b.agua/(b.gw*1000),vAir=b.aire/100,sumaPasta=vC+vA+vAir;
+ // Paso 9: volumen absoluto del agregado total
+ const volAgregados=1-sumaPasta;
+ if(volAgregados<=0)throw Error('Volumen de agregados no positivo. Revise los datos.');
+ // Paso 10: MF de la combinación (Tabla 18), interpolado por bolsas/m³
+ const bolsasM3=b.cemento/BOLSA_TABLA18;
+ if(bolsasM3<BOLSAS18[0]||bolsasM3>BOLSAS18[BOLSAS18.length-1])throw Error('Factor cemento de '+bolsasM3.toFixed(2)+' bolsas/m³ fuera del rango de la Tabla 18 (6 a 9 bolsas/m³); no se extrapola.');
+ const mComb=interpolate(bolsasM3,BOLSAS18,TABLA18[b.tmn]);
+ // Paso 11: rf (ecuación 3)
+ const rf=(mg-mComb)/(mg-mf)*100;
+ if(!(rf>0&&rf<100))throw Error('rf = '+rf.toFixed(2)+' % fuera de 0–100 %: el MF de la combinación (m = '+mComb.toFixed(3)+') debe quedar entre mf y mg. Revise los módulos de fineza.');
+ const rg=100-rf;
+ // Paso 12: volúmenes absolutos de fino y grueso
+ const volFino=volAgregados*rf/100,volGrueso=volAgregados-volFino;
+ // Paso 13: pesos secos
+ const fino=volFino*b.gf*1000,grueso=volGrueso*b.gg*1000;
+ return {...b,metodo:'mf',mf,mg,vC,vA,vAir,sumaPasta,volAgregados,bolsasM3,mComb,rf,rg,volFino,volGrueso,fino,grueso,...corregirHumedad(b,fino,grueso)};
+}
+// Concreto con fibras de polímero reciclado (Molina, UNSCH 2025). Promedios a 28 días con 1 % de fibra (dosis óptima).
+// Slump en pulg, exudado en ml, temperatura en °C, resistencias en MPa (f'c de la tesis = 280 kgf/cm²).
+const MOLINA_PATRON={slump:4.2,temp:17.6,exu:25.2,fc14:23.5,fc21:25.57,fc28:27.83,mr:4.60,tr:2.75};
+const MOLINA_FIBRAS={
+ HDPE:{nombre:'Polietileno de alta densidad (HDPE)',slump:3.5,temp:17.1,exu:19.2,fc14:24.17,fc21:26.18,fc28:28.47,mr:5.40,tr:3.27},
+ LDPE:{nombre:'Polietileno de baja densidad (LDPE)',slump:3.7,temp:17.0,exu:20.1,fc14:23.0,fc21:25.2,fc28:27.7,mr:4.70,tr:3.15},
+ PP:{nombre:'Polipropileno (PP)',slump:3.4,temp:17.1,exu:18.7,fc14:24.3,fc21:26.32,fc28:28.59,mr:5.80,tr:3.35}};
+const FIBRA_DOSIS=1; // % del peso del cemento
+const MPA_KGF=10.19716; // 1 MPa = 10.197 kgf/cm²
+function calcFibras(d){
+ const base=d.metodo_base==='mf'?calcMF(d):calcACI(d);
+ const tipo=MOLINA_FIBRAS[d.fibra_tipo];if(!tipo)throw Error('Seleccione el tipo de fibra (HDPE, LDPE o PP).');
+ const fibra=base.cemento*FIBRA_DOSIS/100,fibraBolsa=base.bolsa*FIBRA_DOSIS/100;
+ const k=p=>tipo[p]/MOLINA_PATRON[p];
+ const fc=Number(d.fc),fcMPa=fc/MPA_KGF;
+ const mrP=2*Math.sqrt(fc);                 // E.060: fr = 2√f'c (kgf/cm²)
+ const trP=0.56*Math.sqrt(fcMPa)*MPA_KGF;   // ACI: fct ≈ 0,56√f'c (MPa) → kgf/cm²
+ const slumpP=Number(d.asentamiento),slumpF=slumpP*k('slump');
+ const prop={
+  fc28:{p:fc,f:fc*k('fc28'),k:k('fc28')},
+  mr:{p:mrP,f:mrP*k('mr'),k:k('mr')},
+  tr:{p:trP,f:trP*k('tr'),k:k('tr')},
+  slump:{p:slumpP,f:slumpF,k:k('slump')},
+  exu:{k:k('exu')},
+  temp:{dt:tipo.temp-MOLINA_PATRON.temp}};
+ const avisos=[];
+ const bandas=[[2.54,5.08],[7.62,10.16],[15.24,17.78]],bd=bandas.find(b=>slumpP>=b[0]&&slumpP<=b[1]);
+ if(bd&&slumpF<bd[0])avisos.push('El asentamiento estimado con fibra ('+slumpF.toFixed(2)+' cm = '+(slumpF/2.54).toFixed(2)+'") queda por debajo de la banda de diseño ('+(bd[0]/2.54).toFixed(0)+'" – '+(bd[1]/2.54).toFixed(0)+'"). La tesis recomienda usar un plastificante en vez de aumentar el agua.');
+ if(d.fibra_tipo==='LDPE')avisos.push('Con LDPE al 1 % la tesis obtuvo una resistencia a compresión prácticamente igual al patrón (−0,5 % a 28 días); su aporte es principalmente en tracción.');
+ avisos.push('La fibra se añade por peso sin corregir el volumen absoluto (criterio de la tesis): su volumen es despreciable (≈ '+(fibra/0.92/1000*100).toFixed(2)+' % del m³).');
+ return {...base,metodo:'fib',metodoBase:base.metodo,fibraTipo:d.fibra_tipo,fibraNombre:tipo.nombre,dosis:FIBRA_DOSIS,fibra,fibraBolsa,prop,avisos,tesis:tipo};
+}
+function calcular(d){return d.metodo==='fib'?calcFibras(d):d.metodo==='mf'?calcMF(d):calcACI(d);}
+function calcTanda(d,r){
+ const capVal=d.capacidad_mezcladora==='otro'?Number(d.capacidad_otro):Number(d.capacidad_mezcladora);
+ if(!Number.isFinite(capVal)||capVal<=0)return{error:'Ingrese una capacidad de mezcladora válida (pie³).'};
+ const capM3=capVal*0.0283;
+ const blsReq=capM3*r.cemento/r.bolsa;
+ const blsTanda=Math.floor(blsReq);
+ if(blsTanda<1)return{error:'La capacidad de la mezcladora es insuficiente para abastecer al menos 1 bolsa de cemento con esta dosificación.'};
+ const eficiencia=blsTanda/blsReq*100;
+ const volTanda=capM3*(eficiencia/100);
+ const porBolsa=x=>x*r.bolsa/r.cemento;
+ const cementoT=blsTanda*r.bolsa,aguaT=porBolsa(r.aguaAnadir)*blsTanda,finoT=porBolsa(r.finoHum)*blsTanda,gruesoT=porBolsa(r.gruesoHum)*blsTanda;
+ const finoSecoT=porBolsa(r.fino)*blsTanda,gruesoSecoT=porBolsa(r.grueso)*blsTanda;
+ const pusOf=k=>{const x=Number(d[k]);return Number.isFinite(x)&&x>0?x:null;};
+ const pusCem=pusOf('mat_1_2'),pusFino=pusOf('mat_2_2'),pusGrueso=pusOf('mat_3_2');
+ const humedo=d.estado_pus==='Húmedo';
+ const volAguaT=aguaT; // agua: densidad 1 kg/L, masa = volumen
+ const volCementoT=pusCem?cementoT/pusCem*1000:null; // cemento sin corrección por humedad (mat_1_3=0 habitualmente)
+ const volFinoT=pusFino?(humedo?finoT:finoSecoT)/pusFino*1000:null;
+ const volGruesoT=pusGrueso?(humedo?gruesoT:gruesoSecoT)/pusGrueso*1000:null;
+ const fibraT=r.fibra?blsTanda*r.fibraBolsa:null;
+ return{capVal,capM3,blsReq,blsTanda,eficiencia,volTanda,cementoT,aguaT,finoT,gruesoT,fibraT,volAguaT,volCementoT,volFinoT,volGruesoT,pusCem,pusFino,pusGrueso,humedo};
+}
+function showACI(){const out=document.getElementById('calcout');try{if(!form.reportValidity())return;const d=Object.fromEntries(new FormData(form));const r=calcular(d),f=x=>x.toLocaleString('es-PE',{maximumFractionDigits:3,minimumFractionDigits:2});const esFib=r.metodo==='fib',esMF=(r.metodoBase||r.metodo)==='mf';
+ const detalle=esMF?`MF de la combinación m = ${f(r.mComb)} (Tabla 18, TMN ${d.tmn}", ${f(r.bolsasM3)} bolsas/m³); rf = ${f(r.rf)} % · rg = ${f(r.rg)} %; volumen absoluto de agregados ${f(r.volAgregados)} m³/m³ (fino ${f(r.volFino)} · grueso ${f(r.volGrueso)}); agregado fino seco ${f(r.fino)} kg/m³; agregado grueso seco ${f(r.grueso)} kg/m³; s corregida ${f(r.su)} kgf/cm².`:`Agua de tabla ${f(r.agua)} L/m³; a/c por resistencia ${f(r.acRes)}; volumen de agregado grueso ${f(r.vg)}; agregado fino seco ${f(r.fino)} kg/m³; agregado grueso seco ${f(r.grueso)} kg/m³; s corregida ${f(r.su)} kgf/cm².`;
+ const rows=[['Cemento',r.cemento,'kg'],['Agua a añadir',r.aguaAnadir,'L'],['Agregado fino húmedo',r.finoHum,'kg'],['Agregado grueso húmedo',r.gruesoHum,'kg']];
+ if(esFib)rows.push(['Fibra '+r.fibraTipo+' (1 % del cemento)',r.fibra,'kg']);
+ const pct=x=>(x>=1?'+':'')+(Math.round((x-1)*1000)/10).toLocaleString('es-PE',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+ const fibHTML=esFib?`<h3 style="margin-top:18px">Propiedades estimadas con fibra ${r.fibraTipo} al 1 % · Molina (UNSCH 2025)</h3><div class="scroll"><table><thead><tr><th>Propiedad</th><th>Concreto patrón (sin fibra)</th><th>Con fibra ${r.fibraTipo}</th><th>Variación (tesis)</th></tr></thead><tbody><tr><td>Resistencia a compresión 28 d</td><td>${f(r.prop.fc28.p)} kgf/cm²</td><td>${f(r.prop.fc28.f)} kgf/cm²</td><td>${pct(r.prop.fc28.k)}</td></tr><tr><td>Módulo de rotura (flexión) 28 d</td><td>${f(r.prop.mr.p)} kgf/cm²</td><td>${f(r.prop.mr.f)} kgf/cm²</td><td>${pct(r.prop.mr.k)}</td></tr><tr><td>Tracción indirecta 28 d</td><td>${f(r.prop.tr.p)} kgf/cm²</td><td>${f(r.prop.tr.f)} kgf/cm²</td><td>${pct(r.prop.tr.k)}</td></tr><tr><td>Asentamiento</td><td>${f(r.prop.slump.p)} cm (${f(r.prop.slump.p/2.54)}")</td><td>${f(r.prop.slump.f)} cm (${f(r.prop.slump.f/2.54)}")</td><td>${pct(r.prop.slump.k)}</td></tr><tr><td>Exudado</td><td>—</td><td>—</td><td>${pct(r.prop.exu.k)}</td></tr><tr><td>Temperatura del concreto fresco</td><td>—</td><td>—</td><td>${f(r.prop.temp.dt)} °C</td></tr></tbody></table></div><p style="font-size:13px;color:#526a7a">Patrón: f'c de diseño; Mr = 2√f'c (E.060); tracción = 0,56√f'c MPa (ACI). Los valores con fibra aplican la ganancia relativa medida en la tesis al 1 %. Son referenciales: validar con ensayos.</p>${r.avisos.map(a=>`<div class="notice" style="margin-top:8px">${a}</div>`).join('')}`:'';
+ const tr=rows.map(([name,x,unit])=>`<tr><td>${name}</td><td>${f(x)} ${unit}</td><td>${f(x*r.bolsa/r.cemento)} ${unit}</td></tr>`).join('');
+ out.innerHTML=`<div class="notice"><strong>Resultado calculado</strong> · ${esMF?'Método del módulo de fineza de la combinación de agregados (Tabla 18)':'Referencia ACI 211 / Rivva del archivo'}${esFib?' + fibra '+r.fibraTipo+' al 1 % del peso del cemento':''}. Revisar en laboratorio antes de uso en obra.</div><div class="grid"><div><strong>f'cr</strong><h2>${f(r.fcr)} kgf/cm²</h2></div><div><strong>Relación a/c</strong><h2>${f(r.ac)}</h2></div><div><strong>Aire estimado</strong><h2>${f(r.aire)} %</h2></div></div><div class="scroll"><table><thead><tr><th>Material</th><th>Por m³</th><th>Por bolsa de ${f(r.bolsa)} kg</th></tr></thead><tbody>${tr}</tbody></table></div><p><strong>Detalle:</strong> ${detalle}</p><p style="font-size:13px;color:#526a7a">La columna por bolsa corresponde a una dosificación proporcional. El cálculo real por tanda, según la capacidad de la mezcladora, está en la sección 04 · Memoria de cálculo (punto ${15+(esMF?1:0)+(esFib?1:0)}). No sustituye el rendimiento real ni ensayos de mezcla. Verificar especialmente el agua efectiva, granulometría y condiciones de obra.</p>${fibHTML}`;
+ out.dataset.ok='true';}catch(e){out.dataset.ok='false';out.innerHTML='<p style="color:#a33"><strong>No se puede calcular:</strong> '+String(e.message).replaceAll('<','&lt;')+'</p>';}}
+document.getElementById('calculate').onclick=showACI;
+document.getElementById('printResult').onclick=()=>{showACI();if(document.getElementById('calcout').dataset.ok==='true')window.print();};
+</script>
+<style>
+#memoria{display:none}#memoria.visible{display:block}.report{font-family:Arial,sans-serif;color:#1c2935;line-height:1.48}.report .cover{text-align:center;padding:34px 12px 28px;border-bottom:3px solid #153f60;margin-bottom:24px}.report .cover h2{font-size:24px;margin:14px 0}.report .sub{color:#557084;font-size:13px}.report h3{font-size:16px;color:#124d73;border-bottom:1px solid #cddbe6;padding-bottom:7px;margin:24px 0 10px}.report p{margin:8px 0}.report .mathline{background:#f0f5fa;padding:10px 13px;border-radius:6px;font-family:Consolas,monospace;font-size:13px;overflow-wrap:anywhere}.report .muted{font-size:12px;color:#64798b}.report .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}.report table{font-size:13px}.report td,.report th{padding:8px}.report .warning{border:1px solid #d2b984;background:#fff9e9;padding:12px;margin-top:22px}.report .report-footer{margin-top:32px;border-top:1px solid #a7b8c5;padding-top:12px;font-size:12px;color:#657786}
+@media print{header,footer,main> .notice,form>section:not(#memoria),form>.actions,#status,#memoria>.actions{display:none!important}main{max-width:none;margin:0;padding:0}#memoria{display:block!important;border:0;box-shadow:none;padding:0;margin:0}.report h3{break-after:avoid}.report table{break-inside:avoid}.report .cover{break-after:avoid}@page{size:A4;margin:17mm}}
+/* PORTADA DEL INFORME */
+.report .cover-page{display:flex;flex-direction:column;min-height:640px;border:1px solid #d2dce8;border-radius:14px;overflow:hidden;margin-bottom:30px;background:#fff}
+.cp-band{height:10px;background:linear-gradient(90deg,#0a2240,#103c79 60%,#1876d2)}
+.cp-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 36px 20px;border-bottom:1px solid #dce5ee}
+.cp-logo{width:96px;height:96px;object-fit:contain}
+.cp-top-text{text-align:right;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#557084;line-height:1.6}
+.cp-top-text strong{display:block;color:#0a2240;font-size:13px}
+.cp-main{flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:40px 36px}
+.cp-eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#1876d2;font-weight:700}
+.report .cp-main h2{font-size:clamp(24px,3.4vw,34px);color:#0a2240;margin:12px 0 0;letter-spacing:-.3px;line-height:1.15}
+.cp-rule{width:72px;height:3px;background:#1876d2;border-radius:2px;margin:22px auto}
+.report .cp-project{font-size:clamp(18px,2.4vw,22px);font-weight:700;color:#103c79;margin:0 auto;max-width:34em;overflow-wrap:anywhere}
+.report .cp-spec{font-size:13px;color:#557084;margin-top:10px}
+.cp-data{margin:0 36px 30px;border:1px solid #d2dce8;border-radius:10px;overflow:hidden}
+.cp-row{display:grid;grid-template-columns:150px 1fr;border-bottom:1px solid #e4ebf1}.cp-row:last-child{border-bottom:0}
+.cp-row dt{background:#edf3f9;color:#193a5f;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:13px 16px;display:flex;align-items:center}
+.cp-row dd{margin:0;padding:13px 16px;font-size:15px;color:#15243b;overflow-wrap:anywhere}
+.cp-blank{display:block;border-bottom:1px dotted #8aa0b5;min-height:1.3em}
+.cp-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 36px;background:#0a2240;color:#a9c3de;font-size:11px;letter-spacing:.04em}
+@media(max-width:600px){.cp-top{flex-direction:column;padding:20px}.cp-top-text{text-align:center}.cp-main{padding:28px 20px}.cp-data{margin:0 16px 20px}.cp-row{grid-template-columns:1fr}.cp-foot{padding:12px 20px}}
+/* TEMPORAL: sección INTEGRANTES */
+.report .integrantes{margin-bottom:28px}.report .integrantes h3{text-align:center;letter-spacing:.08em}
+.report .integrantes table{width:100%;border-collapse:collapse;font-size:14px}.report .integrantes td{padding:7px 8px;border-bottom:1px solid #e4ebf1}
+.report .integrantes td.ig-n{width:36px;font-weight:700;color:#124d73;text-align:right;padding-right:4px}
+@media(max-width:600px){.report .integrantes table,.report .integrantes tbody,.report .integrantes tr{display:block}.report .integrantes tr{display:grid;grid-template-columns:36px 1fr}}
+@media print{.report .integrantes{break-after:page;page-break-after:always}.report .integrantes table{break-inside:avoid}}
+@media print{#memoria>h2{display:none!important}.report .cover-page{min-height:258mm;border:0;border-radius:0;margin:0;break-after:page;page-break-after:always}.cp-band,.cp-foot,.cp-row dt{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<script>
+(function(){
+ const target=document.createElement('section');target.id='memoria';target.innerHTML='<h2>04 · Memoria de cálculo profesional</h2><div class="actions"><button type="button" id="refreshReport">Actualizar memoria</button><button type="button" id="pdfReport">Exportar memoria a PDF</button><button type="button" class="secondary" id="hideReport">Ocultar memoria</button></div><div id="reportContent" class="report"></div>';
+ document.getElementById('results').after(target);
+ const btn=document.createElement('button');btn.type='button';btn.id='generateReport';btn.textContent='Generar memoria de cálculo';document.querySelector('#results .actions').append(btn);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=(v,n=3)=>Number(v).toLocaleString('es-PE',{minimumFractionDigits:n,maximumFractionDigits:n});
+ const row=(a,b)=>'<tr><td>'+esc(a)+'</td><td>'+esc(b)+'</td></tr>';
+ const section=(n,title,body)=>'<h3>'+n+'. '+title+'</h3>'+body;
+ const para=t=>'<p>'+t+'</p>';
+ const formula=t=>'<div class="mathline">'+t+'</div>';
+ /* TEMPORAL: sección INTEGRANTES para la entrega al docente (borrar este bloque y su uso en makeReport) */
+ const INTEGRANTES=[];
+ const INTEGRANTES_HTML=(()=>{const cell=i=>i<INTEGRANTES.length?'<td class="ig-n">'+String(i+1).padStart(2,'0')+'.</td><td>'+esc(INTEGRANTES[i])+'</td>':'<td class="ig-n"></td><td></td>';
+  let rows='';for(let i=0;i<7;i++)rows+='<tr>'+cell(i)+cell(i+7)+'</tr>';
+  return !INTEGRANTES.length?'':'<div class="integrantes"><h3>INTEGRANTES</h3><table><tbody>'+rows+'</tbody></table></div>';})();
+ let generated=false;
+ let coverLogo='';
+ const logoInput=document.getElementById('logoInput'),logoHint=document.getElementById('logoHint');
+ logoInput.addEventListener('change',()=>{const f=logoInput.files[0];coverLogo='';logoHint.style.color='';
+  if(!f){logoHint.textContent='Si no carga uno, se usa el logo institucional.';return;}
+  if(!/^image\/(png|jpeg|svg\+xml|webp)$/.test(f.type)||f.size>2*1024*1024){logoInput.value='';logoHint.textContent='Use una imagen PNG, JPG, SVG o WEBP de hasta 2 MB.';logoHint.style.color='#a33';return;}
+  const rd=new FileReader();rd.onload=()=>{coverLogo=String(rd.result);logoHint.textContent='Logo cargado: '+f.name;};rd.readAsDataURL(f);});
+ function makeReport(){
+  try{
+   if(!form.reportValidity())return false;
+   const d=Object.fromEntries(new FormData(form).entries());const r=calcular(d);const t=calcTanda(d,r);const esFib=r.metodo==='fib',esMF=(r.metodoBase||r.metodo)==='mf';const nomMetodo=(esMF?'Método del Módulo de Fineza de la Combinación de Agregados':'Método ACI 211')+(esFib?' + fibra '+r.fibraTipo+' reciclada al 1 %':'');
+   const n=Number(d.n),s=Number(d.s),fc=Number(d.fc),fcr1=fc+1.34*r.su,fcr2=fc+2.33*r.su-35;
+   const agWater=r.grueso*(Number(d.mat_3_3)-Number(d.mat_3_4))/100;
+   const afWater=r.fino*(Number(d.mat_2_3)-Number(d.mat_2_4))/100;
+   const vC=r.cemento/(Number(d.mat_1_0)*1000),vA=r.agua/1000,vAir=r.aire/100,vG=r.grueso/(Number(d.mat_3_0)*1000);
+   const rowValues=[['Cemento',r.cemento,r.cemento],['Agua',r.agua,r.aguaAnadir],['Agregado fino',r.fino,r.finoHum],['Agregado grueso',r.grueso,r.gruesoHum]];
+   if(esFib)rowValues.push(['Fibra '+r.fibraTipo,r.fibra,r.fibra]);
+   const matRows=rowValues.map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+fmt(x[1],2)+'</td><td>'+fmt(x[2],2)+'</td><td>'+fmt(x[2]*r.bolsa/r.cemento,2)+'</td></tr>').join('');
+   const pus=[1,2,3].map(i=>Number(d['mat_'+i+'_2']));const pusOK=pus.every(x=>Number.isFinite(x)&&x>0);
+   const masses=d.estado_pus==='Húmedo'?[r.cemento,r.finoHum,r.gruesoHum]:[r.cemento,r.fino,r.grueso];
+   const vols=pusOK?masses.map((x,i)=>x/pus[i]):null;
+   const title=esc(d.proyecto||'Diseño de mezcla de concreto');
+   const LOGO_UNSCH = 'data:image/jpeg;base64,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';
+   const solicitante=String(d.solicitante||'').trim();
+   const fechaTxt=(()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.fecha_informe||'');const dt=m?new Date(+m[1],+m[2]-1,+m[3]):new Date();return dt.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});})();
+   const logoSrc=coverLogo||LOGO_UNSCH;
+   let html='<div class="cover-page"><div class="cp-band"></div>'
+    +'<div class="cp-top"><img class="cp-logo" src="'+esc(logoSrc)+'" alt="Logotipo"><div class="cp-top-text"><strong>Informe técnico</strong>Diseño de mezclas de concreto</div></div>'
+    +'<div class="cp-main"><div class="cp-eyebrow">Memoria de cálculo · '+esc(nomMetodo)+'</div><h2>Diseño de Mezclas de Concreto</h2><div class="cp-rule"></div><p class="cp-project">'+title+'</p><p class="cp-spec">f\'c = '+fmt(fc,0)+' kgf/cm² · Elemento: '+esc(d.elemento)+' · TMN '+esc(d.tmn)+' pulg</p></div>'
+    +'<dl class="cp-data"><div class="cp-row"><dt>Proyecto</dt><dd>'+title+'</dd></div><div class="cp-row"><dt>Solicitante</dt><dd>'+(solicitante?esc(solicitante):'<span class="cp-blank">&nbsp;</span>')+'</dd></div><div class="cp-row"><dt>Fecha</dt><dd>'+esc(fechaTxt)+'</dd></div></dl>'
+    +'<div class="cp-foot"><span>Sistema de Diseño de Mezclas · Versión 6</span><span>Tablas de Rivva López</span></div></div>'
+    +INTEGRANTES_HTML /* TEMPORAL: sección de integrantes para la entrega */
+    +'<h3>Datos generales del diseño</h3>';
+   html+='<div class="report-grid"><p><strong>Resistencia f'+String.fromCharCode(39)+'c:</strong> '+fmt(fc,2)+' kgf/cm²</p><p><strong>Asentamiento:</strong> '+fmt(d.asentamiento,2)+' cm</p><p><strong>TMN:</strong> '+esc(d.tmn)+' pulg</p>'+(esMF?'<p><strong>MF agregado fino (mf):</strong> '+fmt(r.mf,2)+'</p><p><strong>MF agregado grueso (mg):</strong> '+fmt(r.mg,2)+'</p>':'<p><strong>Módulo de finura:</strong> '+fmt(d.mf,2)+'</p>')+'<p><strong>Tipo:</strong> '+esc(d.aire)+'</p><p><strong>Exposición:</strong> '+esc(d.exposicion)+'</p><p><strong>Método:</strong> '+(esMF?'Módulo de fineza de la combinación de agregados':'ACI 211')+'</p>'+(esFib?'<p><strong>Adición:</strong> '+esc(r.fibraNombre)+' reciclado, 1 % del peso del cemento</p>':'')+'</div>';
+   html+=section(1,'Seleccionar la resistencia promedio requerida f'+String.fromCharCode(39)+'cr',para('Criterio: '+esc(d.criterio)+'. Número de ensayos: '+esc(d.n)+'. Desviación estándar: '+fmt(s,2)+' kgf/cm². Factor de modificación: '+fmt(r.factor,3)+'.')+formula('s utilizada = '+fmt(s,2)+' × '+fmt(r.factor,3)+' = '+fmt(r.su,3)+' kgf/cm²')+(s>0&&(n===0||n>=15)?formula('f'+String.fromCharCode(39)+'cr₁ = f'+String.fromCharCode(39)+'c + 1,34s = '+fmt(fcr1,3)+' kgf/cm²; f'+String.fromCharCode(39)+'cr₂ = f'+String.fromCharCode(39)+'c + 2,33s − 35 = '+fmt(fcr2,3)+' kgf/cm²'):para('Se aplicó el incremento sin desviación utilizable.'))+para('<strong>f'+String.fromCharCode(39)+'cr adoptada: '+fmt(r.fcr,3)+' kgf/cm².</strong>'));
+   html+=section(2,'Seleccionar el tamaño máximo nominal',para('TMN seleccionado: <strong>'+esc(d.tmn)+' pulgadas</strong>. Verificar compatibilidad con geometría, separación libre del refuerzo y colocación.'));
+   html+=section(3,'Seleccionar el asentamiento',para('Asentamiento seleccionado: <strong>'+fmt(d.asentamiento,2)+' cm</strong> ('+fmt(Number(d.asentamiento)/2.54,2)+' pulgadas). Elemento: '+esc(d.elemento)+'.'));
+   html+=section(4,'Seleccionar el volumen unitario de agua',para('Tabla empleada: '+esc(d.tabla_agua)+'. Condición: '+esc(d.aire)+'.')+formula('Agua de diseño = '+fmt(r.agua,2)+' L/m³'));
+   html+=section(5,'Seleccionar el contenido de aire',formula('Contenido estimado de aire = '+fmt(r.aire,2)+' % del volumen del concreto'));
+   html+=section(6,'Seleccionar la relación agua/cemento',para('Relación a/c por resistencia: '+fmt(r.acRes,4)+'. Restricciones adicionales: '+esc(d.exposicion)+'; sulfatos: '+esc(d.sulfatos)+'.')+formula('a/c adoptada = '+fmt(r.ac,5)));
+   html+=section(7,'Calcular el contenido de cemento',formula('Cemento = Agua / (a/c) = '+fmt(r.agua,2)+' / '+fmt(r.ac,5)+' = '+fmt(r.cemento,2)+' kg/m³'));
+   if(!esMF){
+   html+=section(8,'Determinar el agregado grueso',para('Módulo de finura del AF: '+fmt(d.mf,2)+'. Peso unitario compactado seco del AG: '+fmt(d.mat_3_1,2)+' kg/m³.')+formula('b/b₀ = '+fmt(r.vg,4)+'; AG seco = '+fmt(r.vg,4)+' × '+fmt(d.mat_3_1,2)+' = '+fmt(r.grueso,2)+' kg/m³'));
+   html+=section(9,'Sumar los volúmenes absolutos conocidos','<table><thead><tr><th>Componente</th><th>Volumen (m³/m³)</th></tr></thead><tbody>'+row('Cemento',fmt(vC,6))+row('Agua',fmt(vA,6))+row('Aire',fmt(vAir,6))+row('Agregado grueso',fmt(vG,6))+row('Suma conocida',fmt(vC+vA+vAir+vG,6))+'</tbody></table>');
+   html+=section(10,'Determinar el volumen absoluto del agregado fino',formula('V_AF = 1 − (V_C + V_agua + V_aire + V_AG) = '+fmt(r.volFino,6)+' m³/m³'));
+   html+=section(11,'Determinar la masa seca del agregado fino',formula('AF seco = V_AF × G_AF × 1000 = '+fmt(r.volFino,6)+' × '+fmt(d.mat_2_0,3)+' × 1000 = '+fmt(r.fino,2)+' kg/m³'));
+   html+=section(12,'Presentar los valores de diseño en estado seco',para('Dosificación seca: cemento '+fmt(r.cemento,2)+' kg; agua de diseño '+fmt(r.agua,2)+' L; AF '+fmt(r.fino,2)+' kg; AG '+fmt(r.grueso,2)+' kg, por m³.')+formula('Comprobación de volumen absoluto = '+fmt(vC+vA+vAir+vG+r.volFino,6)+' m³/m³'));
+   } else {
+    // Pasos 8–13 del método del módulo de fineza de la combinación de agregados
+    const fx=x=>fmt(x,4);
+    const k18=bracket(r.bolsasM3,BOLSAS18),fila=TABLA18[r.tmn];
+    const b0=BOLSAS18[k18],b1=BOLSAS18[k18+1],m0=fila[k18],m1=fila[k18+1];
+    const t18='<table><thead><tr><th>TMN</th>'+BOLSAS18.map(x=>'<th>'+x+' bolsas/m³</th>').join('')+'</tr></thead><tbody>'+TABLA18.map((fl,i)=>'<tr'+(i===r.tmn?' class="t18-sel"':'')+'><td>'+esc(TMN[i])+'"</td>'+fl.map(x=>'<td>'+fmt(x,2)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    html+=section(8,'Sumar los volúmenes absolutos de cemento, agua y aire','<table><thead><tr><th>Componente</th><th>Cálculo</th><th>Volumen (m³/m³)</th></tr></thead><tbody>'
+     +'<tr><td>Cemento</td><td>'+fmt(r.cemento,2)+' / ('+fmt(r.gc,3)+' × 1000)</td><td>'+fx(r.vC)+'</td></tr>'
+     +'<tr><td>Agua</td><td>'+fmt(r.agua,2)+' / 1000</td><td>'+fx(r.vA)+'</td></tr>'
+     +'<tr><td>Aire</td><td>'+fmt(r.aire,2)+' / 100</td><td>'+fx(r.vAir)+'</td></tr>'
+     +'<tr><td>Suma</td><td>V_C + V_agua + V_aire</td><td><strong>'+fx(r.sumaPasta)+'</strong></td></tr></tbody></table>');
+    html+=section(9,'Determinar el volumen absoluto del agregado total',formula('V_agregados = 1 − (V_C + V_agua + V_aire) = 1 − '+fx(r.sumaPasta)+' = '+fx(r.volAgregados)+' m³/m³'));
+    html+=section(10,'Determinar el módulo de fineza de la combinación de agregados (Tabla 18)',
+     formula('Factor cemento = '+fmt(r.cemento,2)+' kg/m³ / '+fmt(BOLSA_TABLA18,1)+' kg = '+fmt(r.bolsasM3,3)+' bolsas/m³')
+     +para('Tabla 18 · Módulo de fineza de la combinación de agregados (bolsas de '+fmt(BOLSA_TABLA18,1)+' kg). Se resalta la fila del TMN seleccionado ('+esc(d.tmn)+'").')+'<div class="scroll">'+t18+'</div>'
+     +formula('m = '+fmt(m0,2)+' + ('+fmt(r.bolsasM3,3)+' − '+b0+') × ('+fmt(m1,2)+' − '+fmt(m0,2)+') / ('+b1+' − '+b0+') = '+fmt(r.mComb,3))
+     +para('<strong>MF de la combinación adoptado: m = '+fmt(r.mComb,3)+'.</strong>'));
+    html+=section(11,'Calcular el porcentaje de agregado fino rf',para('m = '+fmt(r.mComb,3)+' (paso 10); mf = '+fmt(r.mf,2)+' (agregado fino); mg = '+fmt(r.mg,2)+' (agregado grueso).')
+     +formula('Ecuación 3: rf = ((mg − m) / (mg − mf)) × 100 = (('+fmt(r.mg,2)+' − '+fmt(r.mComb,3)+') / ('+fmt(r.mg,2)+' − '+fmt(r.mf,2)+')) × 100 = '+fmt(r.rf,2)+' %')
+     +formula('rg = 100 % − rf = '+fmt(r.rg,2)+' %')
+     +formula('Verificación (ecuación 4): m = rf × mf + rg × mg = '+fmt(r.rf/100,4)+' × '+fmt(r.mf,2)+' + '+fmt(r.rg/100,4)+' × '+fmt(r.mg,2)+' = '+fmt(r.rf/100*r.mf+r.rg/100*r.mg,3)));
+    html+=section(12,'Determinar los volúmenes absolutos de los agregados',formula('V_AF = V_agregados × rf = '+fx(r.volAgregados)+' × '+fmt(r.rf/100,4)+' = '+fx(r.volFino)+' m³/m³')+formula('V_AG = V_agregados − V_AF = '+fx(r.volAgregados)+' − '+fx(r.volFino)+' = '+fx(r.volGrueso)+' m³/m³'));
+    html+=section(13,'Determinar los pesos secos de los agregados fino y grueso',formula('AF seco = V_AF × G_AF × 1000 = '+fx(r.volFino)+' × '+fmt(r.gf,3)+' × 1000 = '+fmt(r.fino,2)+' kg/m³')+formula('AG seco = V_AG × G_AG × 1000 = '+fx(r.volGrueso)+' × '+fmt(r.gg,3)+' × 1000 = '+fmt(r.grueso,2)+' kg/m³')+para('Dosificación seca: cemento '+fmt(r.cemento,2)+' kg; agua de diseño '+fmt(r.agua,2)+' L; AF '+fmt(r.fino,2)+' kg; AG '+fmt(r.grueso,2)+' kg, por m³.')+formula('Comprobación de volumen absoluto = V_C + V_agua + V_aire + V_AF + V_AG = '+fmt(r.sumaPasta+r.volFino+r.volGrueso,6)+' m³/m³'));
+   }
+   const offB=esMF?1:0;
+   if(esFib){
+    html+=section(13+offB,'Incorporar la fibra de polímero reciclado',
+     para('Fibra: <strong>'+esc(r.fibraNombre)+'</strong> reciclado. Dosificación óptima determinada por Molina (UNSCH, 2025) para HDPE, LDPE y PP: <strong>1 % del peso del cemento</strong>. La fibra se añade en seco, de forma gradual, después de mezclar los agregados y antes del agua; se mezcla 2 a 3 minutos hasta su distribución uniforme.')
+     +formula('Fibra = Cemento × 1 % = '+fmt(r.cemento,2)+' × 0,01 = '+fmt(r.fibra,3)+' kg/m³')
+     +formula('Fibra por bolsa = '+fmt(r.bolsa,2)+' × 0,01 = '+fmt(r.fibraBolsa,3)+' kg/bolsa')
+     +para('Como en la tesis, no se corrige el volumen absoluto: la fibra ocupa ≈ '+fmt(r.fibra/0.92/1000,5)+' m³/m³ (densidad ≈ 0,92 g/cm³), valor despreciable frente al m³ de concreto.'));
+   }
+   const off=offB+(esFib?1:0);
+   html+=section(13+off,'Corregir por humedad y absorción',para('AF: humedad '+fmt(d.mat_2_3,2)+' %, absorción '+fmt(d.mat_2_4,2)+' %. AG: humedad '+fmt(d.mat_3_3,2)+' %, absorción '+fmt(d.mat_3_4,2)+' %.')+formula('Aporte de agua AF = '+fmt(afWater,2)+' L/m³; AG = '+fmt(agWater,2)+' L/m³')+formula('Agua a añadir = '+fmt(r.agua,2)+' − ('+fmt(afWater,2)+' + '+fmt(agWater,2)+') = '+fmt(r.aguaAnadir,2)+' L/m³')+'<table><thead><tr><th>Material</th><th>Diseño seco / m³</th><th>Corregido / m³</th><th>Por bolsa '+fmt(r.bolsa,1)+' kg</th></tr></thead><tbody>'+matRows+'</tbody></table>');
+   html+=section(14+off,'Determinar las proporciones finales',formula('Proporción seca C : AF : AG = 1 : '+fmt(r.fino/r.cemento,3)+' : '+fmt(r.grueso/r.cemento,3))+formula('Proporción húmeda C : AF : AG = 1 : '+fmt(r.finoHum/r.cemento,3)+' : '+fmt(r.gruesoHum/r.cemento,3))+(esFib?formula('Fibra '+esc(r.fibraTipo)+' = 0,010 kg por kg de cemento ('+fmt(r.fibraBolsa,3)+' kg por bolsa)'):'')+(pusOK?para('Proporción por volumen suelto ('+esc(d.estado_pus)+'): <strong>1 : '+fmt(vols[1]/vols[0],3)+' : '+fmt(vols[2]/vols[0],3)+'</strong>. Los P.U.S. utilizados corresponden al estado seleccionado.'):para('Proporción por volumen suelto: <strong>pendiente</strong>. Debe ingresar P.U.S. positivos de cemento, agregado fino y agregado grueso.')));
+   let section15;
+   if(t.error){
+    section15=section(15+off,'Cálculo de cantidades por tanda',para('<strong>No se pudo calcular:</strong> '+esc(t.error)));
+   } else {
+    section15=section(15+off,'Cálculo de cantidades por tanda',
+     para('Capacidad de la mezcladora seleccionada: <strong>'+fmt(t.capVal,2)+' pie³</strong> ('+fmt(t.capM3,4)+' m³).')
+     +formula('Cant. de bolsas requerida = (Capacidad mezcladora × 0,0283 m³ × Peso cemento/m³) / Peso por bolsa')
+     +formula('Cant. de bolsas requerida = ('+fmt(t.capM3,4)+' × '+fmt(r.cemento,2)+') / '+fmt(r.bolsa,2)+' = '+fmt(t.blsReq,3)+' bolsas')
+     +formula('Bolsas de cemento por tanda (número entero menor) = '+fmt(t.blsTanda,0))
+     +formula('Eficiencia (%) = ('+fmt(t.blsTanda,0)+' / '+fmt(t.blsReq,3)+') × 100 = '+fmt(t.eficiencia,2)+' %')
+     +formula('Vol. de concreto por tanda = Capacidad × 0,0283 m³ × (Eficiencia/100) = '+fmt(t.volTanda,4)+' m³')
+     +(()=>{
+       const PIE3_L=28.3168; // 1 pie³ = 0.305×0.305×0.305 m = 0.0283168 m³ = 28.3168 L = 1 cubeta patrón
+       const vol=(x,pusLabel)=>x!=null?(fmt(x/PIE3_L,2)+' cubetas ('+fmt(x,1)+' L)'):('<span class="muted">Falta P.U.S. '+pusLabel+'</span>');
+       const row3=(a,b,c)=>'<tr><td>'+esc(a)+'</td><td>'+b+'</td><td>'+c+'</td></tr>';
+       return '<table><thead><tr><th>Material</th><th>Cantidad por tanda</th><th>Control en obra</th></tr></thead><tbody>'
+         +row3('Cemento',fmt(t.cementoT,2)+' kg','<strong>'+fmt(t.blsTanda,0)+' bolsa(s)</strong>')
+         +row3('Agua',fmt(t.aguaT,2)+' L','<strong>'+fmt(t.aguaT,2)+' L</strong>')
+         +row3('Agregado fino (húmedo)',fmt(t.finoT,2)+' kg',vol(t.volFinoT,'agregado fino'))
+         +row3('Agregado grueso (húmedo)',fmt(t.gruesoT,2)+' kg',vol(t.volGruesoT,'agregado grueso'))
+         +(esFib?row3('Fibra '+r.fibraTipo,fmt(t.fibraT,3)+' kg','<strong>'+fmt(t.fibraT,3)+' kg</strong> (pesar; '+fmt(r.fibraBolsa,3)+' kg por bolsa)'):'')
+         +'</tbody></table>';
+     })()
+     +para('<span class="muted">El cemento se controla en bolsas enteras (su unidad natural de carga) y el agua en litros. Los agregados se controlan por volumen en cubetas de 1 pie³ (0.305×0.305×0.305 m = 28.32 L), la caja patrón con la que 1 bolsa de cemento de 42.5 kg equivale a 1 cubeta (42.5 kg / 1500 kg/m³ = 0.0283 m³). El volumen de cada agregado se obtiene dividiendo su masa (en el <strong>mismo estado</strong>, '+esc(d.estado_pus)+', que el P.U.S. registrado en la sección 02) entre su P.U.S. Si el P.U.S. de algún agregado no fue ingresado en la sección 02, complete ese dato para obtener su volumen de control.</span>')
+    );
+   }
+   html+=section15;
+   if(esFib){
+    const P=r.prop,T=r.tesis,B=MOLINA_PATRON,pc=x=>(x>=1?'+':'')+fmt((x-1)*100,1)+' %';
+    const tesisRows=[['Asentamiento (pulg)',B.slump,T.slump,2],['Temperatura (°C)',B.temp,T.temp,1],['Exudado (ml)',B.exu,T.exu,1],['f\'c 14 d (MPa)',B.fc14,T.fc14,2],['f\'c 21 d (MPa)',B.fc21,T.fc21,2],['f\'c 28 d (MPa)',B.fc28,T.fc28,2],['Módulo de rotura 28 d (MPa)',B.mr,T.mr,2],['Tracción indirecta 28 d (MPa)',B.tr,T.tr,2]]
+     .map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+fmt(x[1],x[3])+'</td><td>'+fmt(x[2],x[3])+'</td><td>'+pc(x[2]/x[1])+'</td></tr>').join('');
+    html+=section(16+off,'Estimar las propiedades del concreto con fibra',
+     para('Resultados experimentales de la tesis (f\'c 280 kgf/cm², cemento Andino tipo I, agregados de la cantera La Moderna, Ayacucho) con '+esc(r.fibraTipo)+' al 1 % frente al patrón sin fibra:')
+     +'<table><thead><tr><th>Propiedad</th><th>Patrón</th><th>'+esc(r.fibraTipo)+' 1 %</th><th>Variación</th></tr></thead><tbody>'+tesisRows+'</tbody></table>'
+     +para('Para el f\'c de este diseño se aplica la variación relativa al concreto patrón propio:')
+     +formula('Mr patrón = 2√f\'c = 2√'+fmt(fc,0)+' = '+fmt(P.mr.p,2)+' kgf/cm² (E.060)')
+     +formula('Tracción patrón = 0,56√f\'c = 0,56√'+fmt(fc/MPA_KGF,2)+' MPa = '+fmt(P.tr.p/MPA_KGF,3)+' MPa = '+fmt(P.tr.p,2)+' kgf/cm²')
+     +'<table><thead><tr><th>Propiedad</th><th>Patrón</th><th>Factor</th><th>Con fibra '+esc(r.fibraTipo)+'</th></tr></thead><tbody>'
+     +'<tr><td>f\'c 28 d (kgf/cm²)</td><td>'+fmt(P.fc28.p,2)+'</td><td>'+fmt(P.fc28.k,4)+'</td><td><strong>'+fmt(P.fc28.f,2)+'</strong></td></tr>'
+     +'<tr><td>Módulo de rotura 28 d (kgf/cm²)</td><td>'+fmt(P.mr.p,2)+'</td><td>'+fmt(P.mr.k,4)+'</td><td><strong>'+fmt(P.mr.f,2)+'</strong></td></tr>'
+     +'<tr><td>Tracción indirecta 28 d (kgf/cm²)</td><td>'+fmt(P.tr.p,2)+'</td><td>'+fmt(P.tr.k,4)+'</td><td><strong>'+fmt(P.tr.f,2)+'</strong></td></tr>'
+     +'<tr><td>Asentamiento (cm)</td><td>'+fmt(P.slump.p,2)+'</td><td>'+fmt(P.slump.k,4)+'</td><td><strong>'+fmt(P.slump.f,2)+'</strong> ('+fmt(P.slump.f/2.54,2)+'")</td></tr>'
+     +'<tr><td>Exudado</td><td>—</td><td>'+fmt(P.exu.k,4)+'</td><td>'+pc(P.exu.k)+'</td></tr>'
+     +'</tbody></table>'
+     +r.avisos.map(a=>para('<span class="muted">'+esc(a)+'</span>')).join('')
+     +para('<strong>Referencia:</strong> Molina Navarro, S. A. (2025). <em>Influencia de fibras de polímeros reciclados en las propiedades plásticas y mecánicas de concreto pesado en pavimento rígido en el distrito de Ayacucho 2022</em> [Tesis de pregrado, Universidad Nacional de San Cristóbal de Huamanga].'));
+   }
+   {
+    // Probeta cilíndrica estándar NTP 339.033 / NTP 339.034: Ø 15 cm × 30 cm
+    const D=0.15,H=0.30,vP=Math.PI*D*D/4*H,D1=5,D2=10;
+    const nP=Math.max(1,Math.floor(Number(d.n_probetas)||1)),met=Math.max(0,Number(d.metrado)||0);
+    const mats=[['Cemento',r.cemento,'kg'],['Agua a añadir',r.aguaAnadir,'L'],['Agregado fino (húmedo)',r.finoHum,'kg'],['Agregado grueso (húmedo)',r.gruesoHum,'kg']];
+    if(esFib)mats.push(['Fibra '+r.fibraTipo,r.fibra,'kg']);
+    const g=x=>fmt(x*1000,1); // kg → g ; L → mL
+    const cel=(x,u,b,gr)=>'<td>'+(b?'<strong>':'')+fmt(x,3)+' '+u+(b?'</strong>':'')+(gr?'<br><span class="muted">'+g(x)+' '+(u==='L'?'mL':'g')+'</span>':'')+'</td>';
+    // Tabla: cantidades base × volumen, con 5 % y 10 % de desperdicio (gr = mostrar también g / mL)
+    const tabla=(vol,etq,gr=true)=>{let s0=0,s1=0,s2=0;
+     const fl=mats.map(([nm,x,u])=>{const p=x*vol,a=p*(1+D1/100),b=p*(1+D2/100);s0+=p;s1+=a;s2+=b;return '<tr><td>'+esc(nm)+'</td>'+cel(p,u,false,gr)+cel(a,u,false,gr)+cel(b,u,true,gr)+'</tr>';}).join('');
+     return '<table><thead><tr><th>Material</th><th>'+etq+'</th><th>+ '+D1+' % desperdicio</th><th>+ '+D2+' % desperdicio</th></tr></thead><tbody>'+fl
+      +'<tr><td><strong>Total</strong></td><td>'+fmt(s0,3)+' kg</td><td>'+fmt(s1,3)+' kg</td><td><strong>'+fmt(s2,3)+' kg</strong></td></tr></tbody></table>';};
+    html+=section((esFib?17:16)+off,'Dosificación para probetas estándar',
+     para('Probeta cilíndrica estándar (NTP 339.033 / NTP 339.034): diámetro 15 cm y altura 30 cm. Se usan los pesos corregidos por humedad (obra) y se muestran con '+D1+' % y '+D2+' % de desperdicio.')
+     +formula('V probeta = π × D² / 4 × H = π × 0,15² / 4 × 0,30 = '+fmt(vP,6)+' m³ ('+fmt(vP*1000,3)+' L)')
+     +formula('Con desperdicio = Cantidad × 1,05 (5 %) ; Cantidad × 1,10 (10 %)')
+     +'<h4>Para 1 probeta</h4>'+tabla(vP,'Por probeta')
+     +(nP>1?'<h4>Para '+nP+' probetas</h4>'+formula('V total = '+nP+' × '+fmt(vP,6)+' = '+fmt(nP*vP,6)+' m³')+tabla(nP*vP,'Para '+nP+' probetas'):'')
+     +para('<span class="muted">El total suma el agua como 1 kg/L.</span>'));
+    if(met>0){
+     const pusC=Number(d.mat_1_2),pusF=Number(d.mat_2_2),pusG=Number(d.mat_3_2),hum=d.estado_pus==='Húmedo';
+     const resumen=[[D1,1+D1/100],[D2,1+D2/100]].map(([pc,f])=>{
+      const c=r.cemento*met*f,af=(hum?r.finoHum:r.fino)*met*f,ag=(hum?r.gruesoHum:r.grueso)*met*f;
+      return '<tr><td>+ '+pc+' %</td><td>'+fmt(c/r.bolsa,2)+' bolsas → <strong>'+Math.ceil(c/r.bolsa-1e-9)+' bolsas</strong></td><td>'+fmt(r.aguaAnadir*met*f/1000,3)+' m³</td><td>'+(pusF>0?fmt(af/pusF,3)+' m³':'—')+'</td><td>'+(pusG>0?fmt(ag/pusG,3)+' m³':'—')+'</td>'+(esFib?'<td>'+fmt(r.fibra*met*f,2)+' kg</td>':'')+'</tr>';}).join('');
+     html+=section((esFib?18:17)+off,'Cantidad de materiales para el metrado',
+      formula('Metrado de concreto = '+fmt(met,3)+' m³')
+      +formula('Cantidad = Cantidad por m³ × '+fmt(met,3)+' m³ × (1 + desperdicio)')
+      +tabla(met,'Para '+fmt(met,3)+' m³',false)
+      +para('Resumen para pedido de materiales (cemento en bolsas de '+fmt(r.bolsa,1)+' kg; agregados en m³ sueltos con el P.U.S. '+esc(d.estado_pus).toLowerCase()+'):')
+      +'<table><thead><tr><th>Desperdicio</th><th>Cemento</th><th>Agua</th><th>Agregado fino</th><th>Agregado grueso</th>'+(esFib?'<th>Fibra '+esc(r.fibraTipo)+'</th>':'')+'</tr></thead><tbody>'+resumen+'</tbody></table>'
+      +((pusF>0&&pusG>0)?'':para('<span class="muted">Ingrese el P.U.S. de los agregados en la sección 02 para obtener su volumen en m³.</span>')));
+    }
+   }
+   html+='<div class="warning"><strong>Observaciones técnicas.</strong> Dosificación teórica inicial. Verificar mediante mezclas de prueba, asentamiento, rendimiento, resistencia y correcciones de humedad. La relación a/c y el agua de diseño deben evaluarse según las condiciones reales.</div>';
+   html+='<div class="report-footer">Fuente metodológica: hoja «Memoria», «Cálculo» y «Tablas Rivva» del archivo Excel aportado por el usuario. Generado localmente en el navegador. No constituye certificación de diseño ni reemplaza la revisión de un profesional competente.</div>';
+   document.getElementById('reportContent').innerHTML=html;
+   target.classList.add('visible');generated=true;status.textContent='Memoria generada con los datos actuales.';status.style.color='#13714c';return true;
+  }catch(e){generated=false;target.classList.remove('visible');status.textContent='No se pudo generar la memoria: '+e.message;status.style.color='#a33';return false;}
+ }
+ document.getElementById('generateReport').onclick=()=>{if(makeReport())target.scrollIntoView({behavior:'smooth'});};
+ document.getElementById('refreshReport').onclick=makeReport;
+ document.getElementById('hideReport').onclick=()=>target.classList.remove('visible');
+ document.getElementById('pdfReport').onclick=()=>{if(makeReport())window.print();};
+ form.addEventListener('input',()=>{if(generated){generated=false;status.textContent='Los datos cambiaron: actualice la memoria antes de exportar.';status.style.color='#a45c0b';}});
+})();
+</script><script>
+// Pantalla inicial: selección de método
+(function(){
+ const NOMBRES={aci:'Método ACI 211',mf:'Método del Módulo de Fineza de la Combinación de Agregados',fib:'Concreto con fibras de plástico reciclado (HDPE · LDPE · PP)'};
+ const NOTAS={aci:'Motor ACI 211 basado en las fórmulas y tablas del archivo adjunto. Validación técnica obligatoria antes de uso en obra.',mf:'Motor del método del módulo de fineza de la combinación de agregados (Tabla 18). Pasos 1–7 y corrección por humedad iguales al ACI 211. Validación técnica obligatoria antes de uso en obra.',fib:'Diseño base ACI 211 o MF con adición de fibra reciclada al 1 % del peso del cemento (Molina, UNSCH 2025). Las propiedades se estiman aplicando las ganancias relativas de la tesis (ensayada con f\'c 280 y agregados de la cantera La Moderna) a su propio patrón: valores referenciales, validar con ensayos.'};
+ const screen=document.getElementById('metodoScreen'),notice=document.getElementById('metodoNotice'),input=document.getElementById('metodoInput');
+ const mgWrap=document.getElementById('mgWrap'),mgInput=document.getElementById('mgInput');
+ const fibBaseWrap=document.getElementById('fibBaseWrap'),fibTipoWrap=document.getElementById('fibTipoWrap'),baseSel=document.getElementById('metodoBaseSel'),tipoSel=document.getElementById('fibraTipoSel');
+ function camposBase(esMF){
+  document.getElementById('mfLabel').textContent=esMF?'Módulo de fineza del agregado fino (mf)':'Módulo de finura del agregado fino';
+  document.getElementById('mfHint').textContent=esMF?'Dato de laboratorio. Se usa en la ecuación 3 (rf).':'Rango de la tabla b/b₀: 2.4 – 3.0.';
+  mgWrap.hidden=!esMF;mgInput.disabled=!esMF;
+ }
+ baseSel.addEventListener('change',()=>{if(input.value==='fib')camposBase(baseSel.value==='mf');});
+ function aplicarMetodo(m){
+  m=m==='mf'||m==='fib'?m:'aci';const esFib=m==='fib';const esMF=m==='mf'||(esFib&&baseSel.value==='mf');
+  input.value=m;
+  document.getElementById('metodoNombre').textContent=NOMBRES[m];
+  document.getElementById('metodoSub').textContent=NOMBRES[m]+' · Tablas de Rivva López';
+  document.getElementById('motorTitle').textContent='03 · Motor de cálculo · '+(esFib?'Concreto con fibras recicladas':esMF?'Módulo de fineza de la combinación':'ACI 211');
+  notice.textContent=NOTAS[m];
+  fibBaseWrap.hidden=!esFib;fibTipoWrap.hidden=!esFib;baseSel.disabled=!esFib;tipoSel.disabled=!esFib;
+  camposBase(esMF);
+  document.querySelectorAll('.method-card').forEach(c=>c.classList.toggle('active',c.dataset.metodo===m));
+  const out=document.getElementById('calcout');out.dataset.ok='false';out.textContent='Ingrese los datos y pulse «Calcular dosificación».';
+  const mem=document.getElementById('memoria');if(mem){mem.classList.remove('visible');document.getElementById('reportContent').innerHTML='';}
+  status.textContent='';
+  screen.hidden=true;notice.hidden=false;form.hidden=false;
+ }
+ window.aplicarMetodo=aplicarMetodo;
+ document.querySelectorAll('.method-card').forEach(c=>c.addEventListener('click',()=>{if(c.dataset.metodo==='fib'){const fcEl=form.elements.namedItem('fc');if(fcEl.value==='245')fcEl.value='210';}aplicarMetodo(c.dataset.metodo);window.scrollTo({top:0,behavior:'smooth'});}));
+ document.getElementById('cambiarMetodo').onclick=()=>{form.hidden=true;notice.hidden=true;screen.hidden=false;document.getElementById('metodoSub').textContent='Seleccione el método de diseño · Tablas de Rivva López';window.scrollTo({top:0,behavior:'smooth'});};
+})();
+</script><script>
+(function(){
+ const list=document.getElementById('projectList'),pid=document.getElementById('projectId'),updated=document.getElementById('projectUpdated'),msg=document.getElementById('cloudStatus');
+ const buttons=['cloudSave','cloudLoad','cloudNew','cloudRefresh'].map(x=>document.getElementById(x));
+ function busy(v){buttons.forEach(b=>b.disabled=v);}
+ function note(s,err=false){msg.textContent=s;msg.style.color=err?'#b42318':'#147d56';}
+ function fail(e){busy(false);note((e&&e.message)||String(e),true);}
+ function call(method,arg,ok){if(!(window.google&&google.script&&google.script.run)){note('Abra esta aplicación desde su URL de implementación de Google Apps Script.',true);return;}busy(true);let r=google.script.run.withSuccessHandler(x=>{busy(false);ok(x);}).withFailureHandler(fail);if(arg===undefined)r[method]();else r[method](arg);}
+ function refresh(selectId){call('listProjects',undefined,items=>{list.innerHTML='<option value="">Seleccionar proyecto...</option>';items.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+' · '+p.updatedAt;list.append(o)});if(selectId)list.value=selectId;note(items.length+' proyecto(s) disponible(s).');});}
+ document.getElementById('cloudSave').onclick=()=>{if(!valid())return;const d=Object.fromEntries(new FormData(form).entries());call('saveProject',{id:pid.value||'',name:d.proyecto||'Diseño sin nombre',data:d},p=>{pid.value=p.id;updated.value=p.updatedAt;note('Proyecto guardado en este navegador.');refresh(p.id);});};
+ document.getElementById('cloudLoad').onclick=()=>{if(!list.value){note('Seleccione primero un proyecto.',true);return;}call('getProject',list.value,p=>{for(const [k,v] of Object.entries(p.data)){const el=form.elements.namedItem(k);if(el)el.value=v;}window.syncAsent(p.data);window.aplicarMetodo(p.data.metodo);pid.value=p.id;updated.value=p.updatedAt;document.getElementById('calcout').textContent='Datos recuperados. Pulse «Calcular dosificación» para actualizar los resultados.';document.getElementById('reportContent').innerHTML='';document.getElementById('memoria').classList.remove('visible');note('Proyecto recuperado. Recalcule antes de emitir la memoria.');window.scrollTo({top:0,behavior:'smooth'});});};
+ document.getElementById('cloudNew').onclick=()=>{pid.value='';updated.value='';list.value='';note('Nuevo proyecto: cambie el nombre y los datos; al guardar se creará un registro independiente.');};
+ document.getElementById('cloudRefresh').onclick=()=>refresh();
+ if(window.google&&google.script&&google.script.run)refresh();else note('Modo de vista previa local: el almacenamiento en la nube requiere publicar en Apps Script.',true);
+})();
+</script><!-- ===== INICIO MÉTODOS DE CURVAS TEÓRICAS (Fuller · Bolomey · Popovics) ===== -->
+<style>
+.curva-only[hidden]{display:none!important}
+.gran td{padding:5px 8px;font-size:13px}.gran td input{min-height:34px;padding:5px 8px}
+.curva-svg{width:100%;height:auto;background:#fff;border:1px solid #d2dce8;border-radius:10px;margin:10px 0}
+@media print{.curva-svg{break-inside:avoid}#curvaGran{display:none!important}}
+</style>
+<script>
+// Bloque independiente: no modifica el cálculo ni la memoria de los métodos 1, 2 y 3.
+(function(){
+ const CURVAS={
+  fuller:{n:4,nom:'Fuller',txt:'y = 100 × √(d/D)',y:r=>100*Math.sqrt(r),rep:(d,D)=>'100 × √('+d+' / '+D+')'},
+  bolomey:{n:5,nom:'Bolomey',txt:'y = 10 + 90 × √(d/D)',y:r=>10+90*Math.sqrt(r),rep:(d,D)=>'10 + 90 × √('+d+' / '+D+')'},
+  popovics:{n:6,nom:'Popovics',txt:'y = 15 + 85 × (d/D)^0,74',y:r=>15+85*Math.pow(r,0.74),rep:(d,D)=>'15 + 85 × ('+d+' / '+D+')^0,74'}};
+ const TAMIZ=[['1 1/2"',38.1],['1"',25.4],['3/4"',19],['1/2"',12.7],['3/8"',9.51],['N° 4',4.75],['N° 8',2.38],['N° 16',1.19],['N° 30',0.595],['N° 50',0.297],['N° 100',0.147],['N° 200',0.074],['Fondo',0]];
+ const EXTRA=[['3"',76.2],['2"',50.8]];
+ const TAMICES=EXTRA.concat(TAMIZ);
+ const EJ_F=[0,0,0,0,0,0,0,5.2,65.8,94.3,150,100,85,30,15];
+ const EJ_G=[0,0,0,2,3.82,3.56,3.2,2.78,0.1,0,0,0,0,0,0];
+ const TM=[['3/8',9.5],['1/2',12.7],['3/4',19],['1',25.4],['1 1/2',38.1],['2',50.8],['3',76.2]];
+ // Tabla 4T: [TM mm, 25-50 red., ang., 75-100 red., ang., 150-175 red., ang.]
+ const T4=[[9.5,190,210,200,225,230,255],[19,170,195,190,210,210,225],[38.1,160,170,170,190,190,210],[50.8,150,165,165,180,180,195],[76.2,135,155,155,165,160,185]];
+ const $=id=>document.getElementById(id);
+ const input=$('metodoInput'),out=$('calcout'),mem=$('memoria'),rep=$('reportContent');
+ const esCurva=()=>!!CURVAS[input.value];
+ const f=(x,n=2)=>Number(x).toLocaleString('es-PE',{minimumFractionDigits:n,maximumFractionDigits:n});
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+ /* ---------- Tarjetas (debajo de los tres métodos existentes) ---------- */
+ const grid=document.querySelector('.method-grid');
+ Object.entries(CURVAS).forEach(([k,c])=>{
+  const b=document.createElement('button');b.type='button';b.className='method-card';b.dataset.metodo=k;
+  b.innerHTML='<span class="mc-tag">Método '+c.n+'</span><strong>Curva teórica de '+c.nom+'</strong><span class="mc-desc">El volumen de agregados se reparte ajustando el % que pasa la malla N° 4 a la curva ideal '+c.txt+'.</span><span class="mc-req">Requiere la granulometría del agregado fino y del grueso</span>';
+  b.addEventListener('click',()=>{window.aplicarMetodo(k);window.scrollTo({top:0,behavior:'smooth'});});
+  grid.append(b);
+ });
+
+ /* ---------- Entradas propias ---------- */
+ const campos=document.querySelector('#form section .grid');
+ const extra=[
+  '<label>Tamaño máximo TM (D de la curva)</label><select name="tm_curva">'+TM.map(t=>'<option value="'+t[0]+'"'+(t[0]==='1 1/2'?' selected':'')+'>'+t[0]+'" ('+t[1]+' mm)</option>').join('')+'</select><small>Normalmente un tamiz mayor que el TMN.</small>',
+  '<label>Perfil del agregado grueso</label><select name="perfil" id="perfilSel"><option value="anguloso">Anguloso (piedra chancada)</option><option value="redondeado">Redondeado</option></select>',
+  '<label>Factor de forma K1</label><input name="k1" id="k1Input" type="number" step="any" min="0.003" max="0.007" value="0.00375" required><small>Chancada 0.0030–0.0045 · redondeada 0.0045–0.0070.</small>'
+ ].map(h=>{const d=document.createElement('div');d.className='field curva-only';d.hidden=true;d.innerHTML=h;campos.append(d);return d;});
+ $('perfilSel').addEventListener('change',e=>{$('k1Input').value=e.target.value==='anguloso'?'0.00375':'0.00575';});
+
+ const sec=document.createElement('section');sec.id='curvaGran';sec.className='curva-only';sec.hidden=true;
+ sec.innerHTML='<h2>02-B · Granulometría de los agregados (peso retenido)</h2><div class="actions" style="margin-top:0"><button type="button" class="secondary" id="ejemploPdf">Cargar ejemplo del PDF</button></div><div class="scroll"><table class="gran"><thead><tr><th>Tamiz</th><th>Abertura (mm)</th><th>Agregado fino · peso retenido</th><th>Agregado grueso · peso retenido</th></tr></thead><tbody>'
+  +TAMICES.map((t,i)=>'<tr><td>'+t[0]+'</td><td>'+t[1]+'</td>'+[['gf',EJ_F],['gg',EJ_G]].map(([p,v])=>'<td><input type="number" min="0" step="any" name="'+p+'_'+i+'" value="'+v[i]+'" aria-label="'+p+' '+esc(t[0])+'"></td>').join('')+'</tr>').join('')
+  +'</tbody></table></div><p style="font-size:13px;color:#627688">Valores iniciales: granulometría del ejemplo de clase. Reemplácelos por los de su laboratorio.</p>';
+ $('results').before(sec);
+
+ const propios=()=>[...document.querySelectorAll('.curva-only input,.curva-only select')];
+ propios().forEach(e=>e.disabled=true);
+
+ $('ejemploPdf').onclick=()=>{
+  const v={proyecto:'Columnas de edificio multifamiliar',fc:210,s:0,n:0,tmn:'1',tm_curva:'1 1/2',perfil:'anguloso',k1:0.00375,asent_trab:'plastica',asent_const:'',aire:'Sin aire incorporado',redondeo:'Sin redondeo',exposicion:'Sin condición especial',sulfatos:'Despreciable',ac_max:0,bolsa:42.5,
+   mat_1_0:2.92,mat_2_0:2.439,mat_2_3:0.1,mat_2_4:1.67,mat_3_0:2.5,mat_3_1:1414,mat_3_3:0.05,mat_3_4:0.4};
+  EJ_F.forEach((x,i)=>{v['gf_'+i]=x;v['gg_'+i]=EJ_G[i];});
+  for(const [k,x] of Object.entries(v)){const el=form.elements.namedItem(k);if(el)el.value=x;}
+  window.syncAsent(v);limpiar();status.textContent='Ejemplo del PDF cargado. Pulse «Calcular dosificación».';status.style.color='#13714c';
+ };
+
+ /* ---------- Cambio de método ---------- */
+ let generado=false;
+ function limpiar(){generado=false;out.dataset.ok='false';out.textContent='Ingrese los datos y pulse «Calcular dosificación».';mem.classList.remove('visible');rep.innerHTML='';}
+ function ocultarComunes(on){['mf','tabla_agua'].forEach(n=>{const el=form.elements.namedItem(n);el.disabled=on;el.closest('.field').hidden=on;});}
+ function modo(on){extra.concat(sec).forEach(e=>e.hidden=!on);propios().forEach(e=>e.disabled=!on);ocultarComunes(on);}
+ const aplicarOriginal=window.aplicarMetodo;
+ window.aplicarMetodo=function(m){
+  const c=CURVAS[m];
+  aplicarOriginal(c?'aci':m);
+  modo(!!c);
+  if(!c)return;
+  input.value=m;
+  const nombre='Método de la curva teórica de '+c.nom;
+  $('metodoNombre').textContent=nombre;$('metodoSub').textContent=nombre+' · Agregado global';
+  $('motorTitle').textContent='03 · Motor de cálculo · Curva de '+c.nom;
+  $('metodoNotice').textContent='Motor del método de curvas teóricas ('+c.txt+'): agua por Tabla 4T, relación cemento/agua Z = K1·f\'cr + 0,5 y reparto de agregados por la malla N° 4. Validación técnica obligatoria antes de uso en obra.';
+  document.querySelectorAll('.method-card').forEach(x=>x.classList.toggle('active',x.dataset.metodo===m));
+  limpiar();
+ };
+ document.querySelectorAll('.method-card').forEach(b=>{if(!CURVAS[b.dataset.metodo])b.addEventListener('click',()=>modo(false));});
+
+ /* ---------- Cálculo ---------- */
+ function interp(x,xs,ys){let k=0;while(k<xs.length-2&&x>xs[k+1])k++;return ys[k]+(x-xs[k])*(ys[k+1]-ys[k])/(xs[k+1]-xs[k]);}
+ function granulometria(d,p,nombre){
+  const ret=TAMICES.map((t,i)=>{const x=Number(d[p+'_'+i]||0);if(!Number.isFinite(x)||x<0)throw Error('Peso retenido inválido en el agregado '+nombre+'.');return x;});
+  const total=ret.reduce((a,b)=>a+b,0);if(total<=0)throw Error('Ingrese la granulometría del agregado '+nombre+'.');
+  let ac=0;const pasa=ret.map(x=>{ac+=x;return Math.max(0,100-ac/total*100);});
+  return {ret,total,pasa};
+ }
+ function calcCurva(d){
+  const c=CURVAS[d.metodo];
+  const req=k=>{const x=Number(d[k]);if(d[k]===undefined||d[k]===''||!Number.isFinite(x))throw Error('Dato numérico requerido: '+k);return x;};
+  const fc=req('fc'),s=Number(d.s||0),n=Number(d.n||0),tmn=TMN.indexOf(d.tmn),slump=req('asentamiento'),avisos=[];
+  if(fc<=0||s<0||n<0||tmn<0)throw Error('Revise f\'c, s, n y TMN.');
+  // Paso 1
+  const stats=s>0&&(n===0||n>=15);let factor=1;
+  if(stats&&n>=15)factor=interpolate(Math.min(n,30),[15,20,25,30],[1.16,1.08,1.03,1]);
+  const su=s*factor,fcMPa=fc/10;let fcr,incMPa=null;
+  if(stats)fcr=Math.max(fc+1.34*su,fc+2.33*su-35);
+  else{incMPa=fcMPa<21?fcMPa+7:fcMPa<=35?fcMPa+8.5:1.1*fcMPa+5;fcr=incMPa*10;}
+  if(d.redondeo==='Al entero superior')fcr=Math.ceil(fcr-1e-9);
+  // Paso 2
+  const tm=TM.find(t=>t[0]===d.tm_curva);if(!tm)throw Error('Seleccione el TM.');
+  const D=tm[1];if(TM.indexOf(tm)<tmn)throw Error('El TM no puede ser menor que el TMN.');
+  // Pasos 3 y 4
+  const band=slump>=2.54&&slump<=5.08?0:slump>=7.62&&slump<=10.16?1:slump>=15.24&&slump<=17.78?2:-1;
+  if(band<0)throw Error('Asentamiento fuera de las bandas de la Tabla 4T.');
+  const col=1+band*2+(d.perfil==='redondeado'?0:1);
+  const agua=interp(D,T4.map(x=>x[0]),T4.map(x=>x[col]));
+  const aguaInterp=!T4.some(x=>x[0]===D);
+  if(aguaInterp)avisos.push('El TM '+d.tm_curva+'" no figura en la Tabla 4T: el agua se interpoló linealmente.');
+  // Paso 5
+  const k1=req('k1'),rango=d.perfil==='redondeado'?[0.0045,0.007]:[0.003,0.0045];
+  if(k1<rango[0]-1e-9||k1>rango[1]+1e-9)throw Error('K1 fuera del rango para agregado '+d.perfil+' ('+rango[0]+' a '+rango[1]+').');
+  const Z=k1*fcr+0.5,acRes=1/Z;
+  const sulf=SUL[d.sulfatos],exp=EXP[d.exposicion];if(!sulf||!exp)throw Error('Exposición o sulfatos no reconocidos.');
+  if(fc<sulf[1])throw Error('f\'c inferior al mínimo de la tabla de sulfatos.');
+  const ac=Math.min(acRes,exp,sulf[0],Number(d.ac_max)>0?Number(d.ac_max):Infinity);
+  // Pasos 6 y 7
+  const cemento=agua/ac,bolsa=req('bolsa');if(bolsa<=0)throw Error('El peso de bolsa debe ser positivo.');
+  const sinAire=d.aire==='Sin aire incorporado';
+  const aire=sinAire?AIRSIN[tmn]:AIREXP[tmn][['Suave','Moderada','Severa'].indexOf(d.exp_aire)];
+  if(!sinAire)avisos.push('La Tabla 4T no distingue aire incorporado: ajuste el agua con la mezcla de prueba.');
+  // Pasos 8 y 9
+  const gc=req('mat_1_0'),gf=req('mat_2_0'),gg=req('mat_3_0'),hf=req('mat_2_3'),af=req('mat_2_4'),hg=req('mat_3_3'),ag=req('mat_3_4');
+  if([gc,gf,gg].some(x=>x<=0)||[hf,af,hg,ag].some(x=>x<0))throw Error('Pesos específicos, humedades y absorciones inválidos.');
+  const vC=cemento/(gc*1000),vA=agua/1000,vAir=aire/100,suma=vC+vA+vAir,vaa=1-suma;
+  if(vaa<=0)throw Error('Volumen de agregados no positivo.');
+  // Paso 10
+  const GF=granulometria(d,'gf','fino'),GG=granulometria(d,'gg','grueso');
+  const iN4=TAMICES.findIndex(t=>t[1]===4.75),a=GF.pasa[iN4],b=GG.pasa[iN4],m=c.y(4.75/D);
+  if(Math.abs(b-a)<1e-9)throw Error('El fino y el grueso tienen el mismo % pasante en la malla N° 4.');
+  const X=(b-m)/(b-a);
+  if(!(X>0&&X<1))throw Error('X = '+f(X*100)+' % fuera de 0–100 %. Revise la granulometría o el TM.');
+  const ideal=TAMICES.map(t=>t[1]>=D?100:t[1]>0?c.y(t[1]/D):0);
+  const comb=TAMICES.map((t,i)=>GF.pasa[i]*X+GG.pasa[i]*(1-X));
+  // Pasos 11 a 13
+  const volFino=vaa*X,volGrueso=vaa-volFino,fino=volFino*gf*1000,grueso=volGrueso*gg*1000;
+  const base={cemento,agua,fino,grueso,bolsa,hf,af,hg,ag};
+  return {...base,...corregirHumedad(base,fino,grueso),c,fc,s,n,stats,factor,su,fcMPa,incMPa,fcr,D,col,aguaInterp,k1,Z,acRes,ac,aire,gc,gf,gg,vC,vA,vAir,suma,vaa,GF,GG,iN4,a,b,m,X,ideal,comb,volFino,volGrueso,avisos};
+ }
+
+ /* ---------- Gráfica y tabla de combinación ---------- */
+ function grafica(r){
+  const W=900,H=420,L=52,R=14,T=44,B=46;
+  const vis=TAMICES.map((t,i)=>i).filter(i=>TAMICES[i][1]>0&&TAMICES[i][1]<=r.D+1e-9);
+  const hi=Math.log10(r.D),lo=Math.log10(0.074);
+  const X=d=>L+(hi-Math.log10(d))/(hi-lo)*(W-L-R),Y=p=>T+(100-p)/100*(H-T-B);
+  let g='';
+  for(let p=0;p<=100;p+=10)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="#dce5ee"/><text x="'+(L-8)+'" y="'+(Y(p)+4)+'" font-size="11" text-anchor="end" fill="#557084">'+p+'</text>';
+  vis.forEach(i=>{const x=X(TAMICES[i][1]);g+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="'+(i===r.iN4?'#111':'#dce5ee')+'" stroke-width="'+(i===r.iN4?2.5:1)+'"/><text x="'+x+'" y="'+(H-B+16)+'" font-size="10" text-anchor="middle" fill="#557084">'+esc(TAMICES[i][0])+'</text>';});
+  const series=[['Curva de '+r.c.nom,r.ideal,'#d92d20'],['Agregado fino',r.GF.pasa,'#1596d1'],['Agregado grueso',r.GG.pasa,'#17924b'],['Combinación',r.comb,'#111111']];
+  series.forEach(([nom,v,col],k)=>{
+   g+='<polyline fill="none" stroke="'+col+'" stroke-width="2.4" points="'+vis.map(i=>X(TAMICES[i][1])+','+Y(v[i])).join(' ')+'"/>';
+   g+=vis.map(i=>'<circle cx="'+X(TAMICES[i][1])+'" cy="'+Y(v[i])+'" r="3.2" fill="'+col+'"/>').join('');
+   const x=L+k*200;g+='<rect x="'+x+'" y="14" width="18" height="4" fill="'+col+'"/><text x="'+(x+24)+'" y="20" font-size="12" fill="#15243b">'+nom+'</text>';
+  });
+  return '<svg class="curva-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curvas granulométricas">'+g+'<text x="'+(W/2)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#15243b">Tamaño de malla</text><text transform="translate(14 '+(H/2)+') rotate(-90)" font-size="12" text-anchor="middle" fill="#15243b">% pasante</text></svg>';
+ }
+ function tablaComb(r){
+  const filas=TAMICES.map((t,i)=>i).filter(i=>TAMICES[i][1]<=r.D+1e-9);
+  return '<div class="scroll"><table><thead><tr><th>Tamiz</th><th>d (mm)</th><th>'+r.c.nom+' (%)</th><th>% pasa grueso</th><th>% pasa fino</th><th>Porción grueso</th><th>Porción fino</th><th>Combinación</th></tr></thead><tbody>'
+   +filas.map(i=>'<tr'+(i===r.iN4?' class="t18-sel"':'')+'><td>'+esc(TAMICES[i][0])+'</td><td>'+TAMICES[i][1]+'</td><td>'+f(r.ideal[i])+'</td><td>'+f(r.GG.pasa[i])+'</td><td>'+f(r.GF.pasa[i])+'</td><td>'+f(r.GG.pasa[i]*(1-r.X))+'</td><td>'+f(r.GF.pasa[i]*r.X)+'</td><td><strong>'+f(r.comb[i])+'</strong></td></tr>').join('')
+   +'</tbody></table></div>';
+ }
+
+ function mostrar(){
+  try{
+   if(!form.reportValidity())return false;
+   const d=Object.fromEntries(new FormData(form)),r=calcCurva(d);
+   const filas=[['Cemento',r.cemento,'kg'],['Agua a añadir',r.aguaAnadir,'L'],['Agregado fino húmedo',r.finoHum,'kg'],['Agregado grueso húmedo',r.gruesoHum,'kg']];
+   out.innerHTML='<div class="notice"><strong>Resultado calculado</strong> · Curva teórica de '+r.c.nom+'. Revisar en laboratorio antes de uso en obra.</div>'
+    +'<div class="grid"><div><strong>f\'cr</strong><h2>'+f(r.fcr)+' kgf/cm²</h2></div><div><strong>Relación a/c</strong><h2>'+f(r.ac,3)+'</h2></div><div><strong>Aire estimado</strong><h2>'+f(r.aire)+' %</h2></div><div><strong>Agregado fino (X)</strong><h2>'+f(r.X*100)+' %</h2></div><div><strong>Agregado grueso</strong><h2>'+f((1-r.X)*100)+' %</h2></div><div><strong>Cemento</strong><h2>'+f(r.cemento/r.bolsa)+' bolsas/m³</h2></div></div>'
+    +'<div class="scroll"><table><thead><tr><th>Material</th><th>Por m³</th><th>Por bolsa de '+f(r.bolsa)+' kg</th></tr></thead><tbody>'+filas.map(([n,x,u])=>'<tr><td>'+n+'</td><td>'+f(x)+' '+u+'</td><td>'+f(x*r.bolsa/r.cemento)+' '+u+'</td></tr>').join('')+'</tbody></table></div>'
+    +'<h3>Combinación de agregados</h3>'+grafica(r)+tablaComb(r)+r.avisos.map(a=>'<div class="notice" style="margin-top:8px">'+esc(a)+'</div>').join('');
+   out.dataset.ok='true';return true;
+  }catch(e){out.dataset.ok='false';out.innerHTML='<p style="color:#a33"><strong>No se puede calcular:</strong> '+esc(e.message)+'</p>';return false;}
+ }
+
+ /* ---------- Memoria de cálculo (cálculos en vertical) ---------- */
+ /* TEMPORAL: misma lista de integrantes que la memoria de los otros métodos */
+ const INTEGRANTES=[];
+ function integrantes(){const cel=i=>i<INTEGRANTES.length?'<td class="ig-n">'+String(i+1).padStart(2,'0')+'.</td><td>'+INTEGRANTES[i]+'</td>':'<td class="ig-n"></td><td></td>';let h='';for(let i=0;i<7;i++)h+='<tr>'+cel(i)+cel(i+7)+'</tr>';return !INTEGRANTES.length?'':'<div class="integrantes"><h3>INTEGRANTES</h3><table><tbody>'+h+'</tbody></table></div>';}
+ const lin=(...l)=>'<div class="mathline">'+l.join('<br>')+'</div>';
+ const p=t=>'<p>'+t+'</p>';
+ const tabla=(cab,filas)=>'<table><thead><tr>'+cab.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+filas.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ let logo='';
+ $('logoInput').addEventListener('change',()=>{const a=$('logoInput').files[0];logo='';if(!a)return;const rd=new FileReader();rd.onload=()=>{logo=String(rd.result);};rd.readAsDataURL(a);});
+
+ function memoria(){
+  try{
+   if(!form.reportValidity())return false;
+   const d=Object.fromEntries(new FormData(form)),r=calcCurva(d),t=calcTanda(d,r);
+   let n=0;const sec=(t2,cuerpo)=>'<h3>'+(++n)+'. '+t2+'</h3>'+cuerpo;
+   const fecha=(()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.fecha_informe||'');const x=m?new Date(+m[1],+m[2]-1,+m[3]):new Date();return x.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});})();
+   const titulo=esc(d.proyecto),sol=String(d.solicitante||'').trim();
+   let h='<div class="cover-page"><div class="cp-band"></div><div class="cp-top"><img class="cp-logo" src="'+esc(logo||document.querySelector('header img').src)+'" alt="Logotipo"><div class="cp-top-text"><strong>Informe técnico</strong>Diseño de mezclas de concreto</div></div>'
+    +'<div class="cp-main"><div class="cp-eyebrow">Memoria de cálculo · Curva teórica de '+r.c.nom+'</div><h2>Diseño de Mezclas de Concreto</h2><div class="cp-rule"></div><p class="cp-project">'+titulo+'</p><p class="cp-spec">f\'c = '+f(r.fc,0)+' kgf/cm² · Elemento: '+esc(d.elemento)+' · TM '+esc(d.tm_curva)+' pulg</p></div>'
+    +'<dl class="cp-data"><div class="cp-row"><dt>Proyecto</dt><dd>'+titulo+'</dd></div><div class="cp-row"><dt>Solicitante</dt><dd>'+(sol?esc(sol):'<span class="cp-blank">&nbsp;</span>')+'</dd></div><div class="cp-row"><dt>Fecha</dt><dd>'+esc(fecha)+'</dd></div></dl>'
+    +'<div class="cp-foot"><span>Sistema de Diseño de Mezclas · Versión 6</span><span>Método de curvas teóricas</span></div></div>'+integrantes();
+
+   h+=sec('Resistencia promedio requerida f\'cr',r.stats
+     ?lin('s corregida = s × factor','s corregida = '+f(r.s)+' × '+f(r.factor,3),'s corregida = '+f(r.su)+' kgf/cm²')
+      +lin('f\'cr₁ = f\'c + 1,34 s','f\'cr₁ = '+f(r.fc)+' + 1,34 × '+f(r.su),'f\'cr₁ = '+f(r.fc+1.34*r.su)+' kgf/cm²')
+      +lin('f\'cr₂ = f\'c + 2,33 s − 35','f\'cr₂ = '+f(r.fc)+' + 2,33 × '+f(r.su)+' − 35','f\'cr₂ = '+f(r.fc+2.33*r.su-35)+' kgf/cm²')
+      +p('<strong>Se adopta el mayor: f\'cr = '+f(r.fcr)+' kgf/cm².</strong>')
+     :p('Sin desviación estándar utilizable: Tabla 1.A (en MPa, con 1 MPa ≈ 10 kgf/cm²).')
+      +lin(r.fcMPa<21?'f\'cr = f\'c + 7,0':r.fcMPa<=35?'f\'cr = f\'c + 8,5':'f\'cr = 1,1 f\'c + 5,0',r.fcMPa<21?'f\'cr = '+f(r.fcMPa,1)+' + 7,0':r.fcMPa<=35?'f\'cr = '+f(r.fcMPa,1)+' + 8,5':'f\'cr = 1,1 × '+f(r.fcMPa,1)+' + 5,0','f\'cr = '+f(r.incMPa,1)+' MPa = '+f(r.fcr)+' kgf/cm²'));
+   h+=sec('Tamaño máximo del agregado',p('TMN = '+esc(d.tmn)+'" · TM = <strong>'+esc(d.tm_curva)+'"</strong> (D = '+r.D+' mm).'));
+   h+=sec('Asentamiento',p('Asentamiento: <strong>'+f(d.asentamiento)+' cm</strong> ('+f(d.asentamiento/2.54)+'"). Elemento: '+esc(d.elemento)+'.'));
+   h+=sec('Volumen unitario de agua (Tabla 4T)',p('Agregado '+esc(d.perfil)+', TM '+esc(d.tm_curva)+'"'+(r.aguaInterp?' (valor interpolado)':'')+'.')+lin('Agua = '+f(r.agua)+' L/m³'));
+   h+=sec('Relación cemento/agua Z',lin('Z = K1 × f\'cr + 0,5','Z = '+r.k1+' × '+f(r.fcr)+' + 0,5','Z = '+f(r.Z,5))+lin('a/c = 1 / Z','a/c = 1 / '+f(r.Z,5),'a/c = '+f(r.acRes,4))+p('a/c adoptada (con límites de exposición, sulfatos y proyecto): <strong>'+f(r.ac,4)+'</strong>.'));
+   h+=sec('Factor cemento',lin('Cemento = Agua / (a/c)','Cemento = '+f(r.agua)+' / '+f(r.ac,4),'Cemento = '+f(r.cemento)+' kg/m³ = '+f(r.cemento/r.bolsa)+' bolsas/m³'));
+   h+=sec('Contenido de aire',lin('Aire = '+f(r.aire)+' %'));
+   h+=sec('Volúmenes absolutos de cemento, agua y aire',tabla(['Componente','Cálculo','Volumen (m³)'],[['Cemento',f(r.cemento)+' / ('+f(r.gc,3)+' × 1000)',f(r.vC,4)],['Agua',f(r.agua)+' / 1000',f(r.vA,4)],['Aire',f(r.aire)+' / 100',f(r.vAir,4)],['<strong>Suma</strong>','','<strong>'+f(r.suma,4)+'</strong>']]));
+   h+=sec('Volumen absoluto de agregados',lin('V.A.A. = 1 − suma','V.A.A. = 1 − '+f(r.suma,4),'V.A.A. = '+f(r.vaa,4)+' m³'));
+   h+=sec('Curva teórica de '+r.c.nom,lin(r.c.txt,'m = '+r.c.rep(4.75,r.D),'m = '+f(r.m)+' %')
+     +p('% que pasa la malla N° 4: fino a = '+f(r.a)+' %; grueso b = '+f(r.b)+' %.')
+     +lin('X = (b − m) / (b − a)','X = ('+f(r.b)+' − '+f(r.m)+') / ('+f(r.b)+' − '+f(r.a)+')','X = '+f(r.X*100)+' % de agregado fino')
+     +lin('% grueso = 100 − '+f(r.X*100),'% grueso = '+f((1-r.X)*100)+' %')
+     +tablaComb(r)+grafica(r));
+   h+=sec('Pesos secos de los agregados',lin('V_AF = V.A.A. × X','V_AF = '+f(r.vaa,4)+' × '+f(r.X,4),'V_AF = '+f(r.volFino,4)+' m³')
+     +lin('AF seco = V_AF × G_AF × 1000','AF seco = '+f(r.volFino,4)+' × '+f(r.gf,3)+' × 1000','AF seco = '+f(r.fino)+' kg/m³')
+     +lin('V_AG = V.A.A. − V_AF','V_AG = '+f(r.vaa,4)+' − '+f(r.volFino,4),'V_AG = '+f(r.volGrueso,4)+' m³')
+     +lin('AG seco = V_AG × G_AG × 1000','AG seco = '+f(r.volGrueso,4)+' × '+f(r.gg,3)+' × 1000','AG seco = '+f(r.grueso)+' kg/m³'));
+   h+=sec('Valores de diseño en estado seco',tabla(['Material','Por m³'],[['Cemento',f(r.cemento)+' kg'],['Agua',f(r.agua)+' L'],['Agregado fino seco',f(r.fino)+' kg'],['Agregado grueso seco',f(r.grueso)+' kg']]));
+   const wf=r.fino*(r.hf-r.af)/100,wg=r.grueso*(r.hg-r.ag)/100;
+   h+=sec('Corrección por humedad y absorción',lin('AF húmedo = '+f(r.fino)+' × (1 + '+f(r.hf)+' / 100)','AF húmedo = '+f(r.finoHum)+' kg/m³')
+     +lin('AG húmedo = '+f(r.grueso)+' × (1 + '+f(r.hg)+' / 100)','AG húmedo = '+f(r.gruesoHum)+' kg/m³')
+     +lin('Aporte AF = '+f(r.fino)+' × ('+f(r.hf)+' − '+f(r.af)+') / 100','Aporte AF = '+f(wf)+' L/m³')
+     +lin('Aporte AG = '+f(r.grueso)+' × ('+f(r.hg)+' − '+f(r.ag)+') / 100','Aporte AG = '+f(wg)+' L/m³')
+     +lin('Agua a añadir = '+f(r.agua)+' − ('+f(wf)+') − ('+f(wg)+')','Agua a añadir = '+f(r.aguaAnadir)+' L/m³'));
+   const mats=[['Cemento',r.cemento,'kg'],['Agua a añadir',r.aguaAnadir,'L'],['Agregado fino (húmedo)',r.finoHum,'kg'],['Agregado grueso (húmedo)',r.gruesoHum,'kg']];
+   h+=sec('Proporciones finales',lin('Seca C : AF : AG = 1 : '+f(r.fino/r.cemento,3)+' : '+f(r.grueso/r.cemento,3))+lin('Húmeda C : AF : AG = 1 : '+f(r.finoHum/r.cemento,3)+' : '+f(r.gruesoHum/r.cemento,3))
+     +tabla(['Material','Corregido por m³','Por bolsa de '+f(r.bolsa,1)+' kg'],mats.map(([a,x,u])=>[a,f(x)+' '+u,f(x*r.bolsa/r.cemento)+' '+u])));
+   const cub=x=>x!=null?f(x/28.3168)+' cubetas ('+f(x,1)+' L)':'<span class="muted">Falta P.U.S.</span>';
+   h+=sec('Cantidades por tanda',t.error?p('<strong>No se pudo calcular:</strong> '+esc(t.error))
+     :lin('Bolsas requeridas = '+f(t.capM3,4)+' × '+f(r.cemento)+' / '+f(r.bolsa),'Bolsas requeridas = '+f(t.blsReq,3),'Bolsas por tanda = '+t.blsTanda,'Eficiencia = '+f(t.eficiencia)+' %','Concreto por tanda = '+f(t.volTanda,4)+' m³')
+      +tabla(['Material','Cantidad por tanda','Control en obra'],[['Cemento',f(t.cementoT)+' kg',t.blsTanda+' bolsa(s)'],['Agua',f(t.aguaT)+' L',f(t.aguaT)+' L'],['Agregado fino (húmedo)',f(t.finoT)+' kg',cub(t.volFinoT)],['Agregado grueso (húmedo)',f(t.gruesoT)+' kg',cub(t.volGruesoT)]]));
+   const porVol=(v,etq)=>tabla(['Material',etq,'+ 5 %','+ 10 %'],mats.map(([a,x,u])=>[a,f(x*v,3)+' '+u,f(x*v*1.05,3)+' '+u,f(x*v*1.1,3)+' '+u]));
+   const vP=Math.PI*0.15*0.15/4*0.3,nP=Math.max(1,Math.floor(Number(d.n_probetas)||1)),met=Math.max(0,Number(d.metrado)||0);
+   h+=sec('Dosificación para probetas 15 × 30 cm',lin('V probeta = π × 0,15² / 4 × 0,30','V probeta = '+f(vP,6)+' m³',nP+' probeta(s): V = '+f(nP*vP,6)+' m³')+porVol(nP*vP,nP+' probeta(s)'));
+   if(met>0)h+=sec('Cantidad de materiales para el metrado',lin('Metrado = '+f(met,3)+' m³')+porVol(met,f(met,3)+' m³')+lin('Cemento + 5 % = '+Math.ceil(r.cemento*met*1.05/r.bolsa-1e-9)+' bolsas','Cemento + 10 % = '+Math.ceil(r.cemento*met*1.1/r.bolsa-1e-9)+' bolsas'));
+   h+=r.avisos.map(a=>p('<span class="muted">'+esc(a)+'</span>')).join('');
+   h+='<div class="warning"><strong>Observaciones técnicas.</strong> Dosificación teórica inicial. Verificar mediante mezclas de prueba, asentamiento, rendimiento y resistencia.</div><div class="report-footer">Fuente metodológica: «Diferentes métodos para obtener combinación de agregados», Mg. Ing. Jairo Niño (método de curvas teóricas). No reemplaza la revisión de un profesional competente.</div>';
+   rep.innerHTML=h;mem.classList.add('visible');generado=true;status.textContent='Memoria generada con los datos actuales.';status.style.color='#13714c';return true;
+  }catch(e){generado=false;mem.classList.remove('visible');status.textContent='No se pudo generar la memoria: '+e.message;status.style.color='#a33';return false;}
+ }
+
+ window.MEZ={TAMICES,granulometria,integrantes,lin,p,tabla,esc,f,logo:()=>logo||document.querySelector('header img').src};
+
+ /* ---------- Botones: solo se desvían cuando hay una curva activa ---------- */
+ const desviar=(id,fn)=>{const b=$(id),orig=b.onclick;b.onclick=function(e){return esCurva()?fn():orig.call(this,e);};};
+ desviar('calculate',mostrar);
+ desviar('printResult',()=>{if(mostrar())window.print();});
+ desviar('generateReport',()=>{if(memoria())mem.scrollIntoView({behavior:'smooth'});});
+ desviar('refreshReport',memoria);
+ desviar('pdfReport',()=>{if(memoria())window.print();});
+ form.addEventListener('input',()=>{if(esCurva()&&generado){generado=false;status.textContent='Los datos cambiaron: actualice la memoria antes de exportar.';status.style.color='#a45c0b';}});
+})();
+</script>
+<!-- ===== FIN MÉTODOS DE CURVAS TEÓRICAS ===== -->
+<!-- ===== INICIO MÉTODO DIN 1045 (adaptado a E.060) ===== -->
+<script>
+(function(){
+ const M=window.MEZ,{f,esc,lin,p,tabla}=M,TAM=M.TAMICES;
+ const $=id=>document.getElementById(id);
+ const input=$('metodoInput'),out=$('calcout'),mem=$('memoria'),rep=$('reportContent');
+ const esDin=()=>input.value==='din';
+ // Curvas de referencia DIN 1045-2: % que pasa en SIEVE (mm). Fuente: VDZ Zement-Merkblatt B2.
+ const SIEVE=[0.25,0.5,1,2,4,8,16,31.5,63];
+ const REF={
+  8:{A:[5,14,21,36,61,100,100,100,100],B:[11,26,42,57,74,100,100,100,100],C:[21,39,57,71,85,100,100,100,100]},
+  16:{A:[3,8,12,21,36,60,100,100,100],B:[8,20,32,42,56,76,100,100,100],C:[18,34,49,62,74,88,100,100,100]},
+  32:{A:[2,5,8,14,23,38,62,100,100],B:[8,18,28,37,47,62,80,100,100],C:[15,29,42,53,65,77,89,100,100]},
+  63:{A:[2,4,6,11,19,30,46,67,100],B:[7,15,24,30,38,50,64,80,100],C:[14,26,39,49,59,70,80,90,100]}};
+ // Curvas de Walz (digitalizadas de Heidelberg Materials, Betontechnische Daten 2022, fig. 9.2.a)
+ const WC=[0.36,0.4,0.45,0.5,0.55,0.6,0.65,0.7,0.75,0.8,0.85,0.9,0.95,1];
+ const WALZ={'32.5':[58,52.9,47.1,42.1,37.8,34,30.7,27.7,25,22.5,20.1,17.8,15.6,13.4],
+  '42.5':[70.6,64.4,57.5,51.5,46.2,41.5,37.3,33.6,30.2,27.1,24.2,21.6,19.1,16.7],
+  '52.5':[86.1,78.1,69.2,61.7,55.2,49.6,44.6,40.2,36.2,32.6,29.1,25.9,22.9,19.9]};
+ const CIL=[8,12,16,20,25,30,35,40,45,50],CUB=[10,15,20,25,30,37,45,50,55,60];
+ // E.060 Tabla 4.2: [a/c máx, f'c mín kgf/cm², descripción]
+ const COND={ninguna:[Infinity,0,'Sin condición especial'],perm:[0.50,280,'Baja permeabilidad (expuesto a agua)'],hielo:[0.45,310,'Congelamiento y deshielo en condición húmeda o descongelantes'],cloruro:[0.40,350,'Protección del refuerzo contra cloruros']};
+ const ADIT={ninguno:{n:'Sin aditivo',red:0,dos:0,den:1},plast:{n:'Plastificante (NTP 334.088 tipo A)',red:8,dos:0.4,den:1.15},super:{n:'Superplastificante (NTP 334.088 tipo F)',red:18,dos:1,den:1.2}};
+
+ /* ---------- Tarjeta y entradas ---------- */
+ const card=document.createElement('button');card.type='button';card.className='method-card';card.dataset.metodo='din';
+ card.innerHTML='<span class="mc-tag">Método 7</span><strong>Método DIN (norma alemana)</strong><span class="mc-desc">Curvas granulométricas de referencia DIN 1045-2, demanda de agua por módulo k, a/c por curvas de Walz y optimización de cemento con aditivos. Resistencia y durabilidad según E.060.</span><span class="mc-req">Requiere la granulometría y la clase resistente del cemento</span>';
+ card.addEventListener('click',()=>{window.aplicarMetodo('din');window.scrollTo({top:0,behavior:'smooth'});});
+ document.querySelector('.method-grid').append(card);
+ const opt=(l,sel)=>l.map(([v,t])=>'<option value="'+v+'"'+(v===sel?' selected':'')+'>'+t+'</option>').join('');
+ const num=(name,val,extra='')=>'<input name="'+name+'" id="'+name+'" type="number" step="any" min="0" value="'+val+'" required '+extra+'>';
+ const campos=[
+  '<label>Tamaño máximo de la curva DIN</label><select name="din_dmax">'+opt([['8','8 mm'],['16','16 mm'],['32','32 mm'],['63','63 mm']],'32')+'</select><small>3/8" → 8 · 1/2"–3/4" → 16 · 1"–1 1/2" → 32 · 2"–3" → 63.</small>',
+  '<label>Curva objetivo</label><select name="din_linea">'+opt([['A','A (gruesa)'],['AB','A/B (zona favorable)'],['B','B (media)'],['BC','B/C (bombeable)'],['C','C (fina)']],'AB')+'</select>',
+  '<label>Clase resistente del cemento (curva de Walz)</label><select name="din_cem">'+opt([['32.5','32,5 (N28 = 42,5 MPa)'],['42.5','42,5 (N28 = 52,5 MPa)'],['52.5','52,5 (N28 = 62,5 MPa)']],'32.5')+'</select><small>Elija según la resistencia a 28 días del certificado del fabricante (ante duda, la menor).</small>',
+  '<label>Durabilidad · E.060 Tabla 4.2</label><select name="din_cond">'+opt(Object.entries(COND).map(([k,v])=>[k,v[2]]),'ninguna')+'</select>',
+  '<label>Aditivo reductor de agua</label><select name="din_aditivo" id="din_aditivo">'+opt(Object.entries(ADIT).map(([k,v])=>[k,v.n]),'ninguno')+'</select>',
+  '<label>Reducción de agua del aditivo (%)</label>'+num('din_red',0,'max="35"')+'<small>Dato de la ficha técnica y mezcla de prueba.</small>',
+  '<label>Dosis del aditivo (% del peso del cemento)</label>'+num('din_dosis',0,'max="5"'),
+  '<label>Densidad del aditivo (kg/L)</label>'+num('din_dens',1),
+  '<label>Ajuste de agua por forma del agregado (L/m³)</label><input name="din_ajuste" type="number" step="any" value="0" required><small>La piedra chancada suele pedir más agua; confirmar en prueba.</small>',
+  '<label>Contenido mínimo de cemento (kg/m³)</label>'+num('din_cmin',240)
+ ].map(h=>{const d=document.createElement('div');d.className='field';d.hidden=true;d.innerHTML=h;document.querySelector('#form section .grid').append(d);return d;});
+ const propios=()=>campos.flatMap(c=>[...c.querySelectorAll('input,select')]);
+ propios().forEach(e=>e.disabled=true);
+ $('din_aditivo').addEventListener('change',e=>{const a=ADIT[e.target.value];$('din_red').value=a.red;$('din_dosis').value=a.dos;$('din_dens').value=a.den;});
+
+ /* ---------- Cambio de método ---------- */
+ let generado=false,activo=false;
+ function limpiar(){generado=false;out.dataset.ok='false';out.textContent='Ingrese los datos y pulse «Calcular dosificación».';mem.classList.remove('visible');rep.innerHTML='';}
+ const comunes=on=>['mf','tabla_agua','exposicion'].forEach(n=>{const el=form.elements.namedItem(n);el.disabled=on;el.closest('.field').hidden=on;});
+ function modo(on){
+  if(!on&&!activo)return;
+  campos.forEach(c=>c.hidden=!on);propios().forEach(e=>e.disabled=!on);
+  $('curvaGran').hidden=!on;$('curvaGran').querySelectorAll('input').forEach(e=>e.disabled=!on);$('ejemploPdf').hidden=on;
+  comunes(on);activo=on;
+ }
+ const anterior=window.aplicarMetodo;
+ window.aplicarMetodo=function(m){
+  modo(false);
+  anterior(m==='din'?'aci':m);
+  if(m!=='din')return;
+  modo(true);input.value='din';
+  $('metodoNombre').textContent='Método DIN 1045 (norma alemana)';$('metodoSub').textContent='Método DIN 1045 · Adaptado a la Norma E.060';
+  $('motorTitle').textContent='03 · Motor de cálculo · DIN 1045';
+  $('metodoNotice').textContent='Adaptación del método alemán: curvas DIN 1045-2, agua w = C/(k+3) y a/c por curvas de Walz, con f\'cr y durabilidad de la E.060 (2009). Las curvas son de origen europeo: validar con mezclas de prueba.';
+  document.querySelectorAll('.method-card').forEach(x=>x.classList.toggle('active',x.dataset.metodo==='din'));
+  limpiar();
+ };
+ document.querySelectorAll('.method-card').forEach(b=>{if(b!==card)b.addEventListener('click',()=>{if(!['fuller','bolomey','popovics'].includes(b.dataset.metodo))modo(false);});});
+
+ /* ---------- Cálculo ---------- */
+ const interp=(x,xs,ys)=>{let k=0;while(k<xs.length-2&&x>xs[k+1])k++;return ys[k]+(x-xs[k])*(ys[k+1]-ys[k])/(xs[k+1]-xs[k]);};
+ // % pasante en un tamiz DIN, interpolando en escala logarítmica entre los tamices ASTM
+ function enTamiz(pasa,d){
+  for(let i=0;i<TAM.length-1;i++){const hi=TAM[i][1],lo=TAM[i+1][1];if(lo>0&&d<=hi&&d>=lo)return pasa[i+1]+(pasa[i]-pasa[i+1])*Math.log(d/lo)/Math.log(hi/lo);}
+  return d>TAM[0][1]?pasa[0]:0;
+ }
+ const kde=v=>(900-v.reduce((a,b)=>a+b,0))/100;
+ function calc(d){
+  const req=k=>{const x=Number(d[k]);if(d[k]===undefined||d[k]===''||!Number.isFinite(x))throw Error('Dato numérico requerido: '+k);return x;};
+  const fc=req('fc'),s=Number(d.s||0),n=Number(d.n||0),tmn=TMN.indexOf(d.tmn),slump=req('asentamiento'),avisos=[];
+  if(fc<=0||s<0||n<0||tmn<0||slump<=0)throw Error('Revise f\'c, s, n, TMN y asentamiento.');
+  // f'cr · E.060 5.3
+  const stats=s>0&&n>=15,factor=stats?interpolate(Math.min(n,30),[15,20,25,30],[1.16,1.08,1.03,1]):1,su=s*factor,fcMPa=fc/10;
+  let fcr;
+  if(stats)fcr=Math.max(fc+1.34*su,fcMPa<=35?fc+2.33*su-35:0.9*fc+2.33*su);
+  else{fcr=10*(fcMPa<21?fcMPa+7:fcMPa<=35?fcMPa+8.5:1.1*fcMPa+5);if(s>0)avisos.push('Con menos de 15 ensayos la E.060 no permite usar la desviación estándar: se aplicó la Tabla 5.3.');}
+  if(d.redondeo==='Al entero superior')fcr=Math.ceil(fcr-1e-9);
+  // Conversión a probeta cúbica seca (base de las curvas de Walz)
+  const cyl=fcr*0.0980665;
+  if(cyl<CIL[0]||cyl>CIL[CIL.length-1])throw Error('f\'cr fuera del rango de conversión cilindro–cubo (8 a 50 MPa).');
+  const cubo=interp(cyl,CIL,CUB),seco=cubo/0.92;
+  const w=WALZ[d.din_cem];
+  if(seco>w[0])throw Error('La resistencia requerida ('+f(seco,1)+' MPa en cubo seco) supera la curva de Walz del cemento '+d.din_cem+'. Use una clase mayor.');
+  let acRes=1;
+  if(seco>w[w.length-1])acRes=interp(seco,w.slice().reverse(),WC.slice().reverse());
+  else avisos.push('Resistencia por debajo de la curva de Walz: se limitó a/c a 1,00.');
+  // Durabilidad E.060
+  const cond=COND[d.din_cond],sulf=SUL[d.sulfatos];if(!cond||!sulf)throw Error('Condición de durabilidad no reconocida.');
+  const fcMin=Math.max(cond[1],sulf[1]);
+  if(fc<fcMin)throw Error('Por durabilidad (E.060) se requiere f\'c ≥ '+fcMin+' kgf/cm².');
+  let ac=Math.min(acRes,cond[0],sulf[0],Number(d.ac_max)>0?Number(d.ac_max):Infinity);
+  // Granulometría y reparto por módulo k
+  const GF=M.granulometria(d,'gf','fino'),GG=M.granulometria(d,'gg','grueso');
+  const D=Number(d.din_dmax),R=REF[D],media=(a,b)=>a.map((x,i)=>(x+b[i])/2);
+  const obj={A:R.A,B:R.B,C:R.C,AB:media(R.A,R.B),BC:media(R.B,R.C)}[d.din_linea];
+  const pf=SIEVE.map(x=>enTamiz(GF.pasa,x)),pg=SIEVE.map(x=>enTamiz(GG.pasa,x));
+  const kf=kde(pf),kg=kde(pg),kObj=kde(obj),X=(kg-kObj)/(kg-kf);
+  if(!(X>0&&X<1))throw Error('No se alcanza k = '+f(kObj)+' con estos agregados (k fino '+f(kf)+', k grueso '+f(kg)+'). Cambie la curva o el tamaño máximo.');
+  const comb=pf.map((x,i)=>x*X+pg[i]*(1-X)),k=kde(comb);
+  const fuera=SIEVE.filter((x,i)=>x<D&&(comb[i]<R.A[i]-0.5||comb[i]>R.C[i]+0.5));
+  if(fuera.length)avisos.push('La combinación sale de la zona A–C en los tamices '+fuera.join(', ')+' mm: revise la granulometría o combine otro agregado.');
+  // Agua
+  const cons=slump<=5.08?[1100,'rígida']:slump<=10.16?[1200,'plástica']:[1300,'blanda'];
+  const agua0=cons[0]/(k+3)+req('din_ajuste');
+  const red=req('din_red'),dosis=req('din_dosis'),dens=req('din_dens');
+  if(red<0||red>35||dosis<0||dens<=0)throw Error('Revise los datos del aditivo.');
+  const hay=d.din_aditivo!=='ninguno',agua=agua0*(1-(hay?red:0)/100);
+  // Cemento
+  const cmin=req('din_cmin');let cemento=agua/ac;
+  if(cemento<cmin){cemento=cmin;ac=agua/cmin;avisos.push('Gobierna el cemento mínimo: la a/c baja a '+f(ac,3)+'.');}
+  const cementoSin=Math.max(agua0/ac,cmin),ahorro=cementoSin-cemento;
+  const aditivo=hay?cemento*dosis/100:0,vAd=aditivo/(dens*1000),aguaAd=aditivo/dens>3?aditivo*0.6:0;
+  const bolsa=req('bolsa');if(bolsa<=0)throw Error('El peso de bolsa debe ser positivo.');
+  const sinAire=d.aire==='Sin aire incorporado';
+  const aire=sinAire?AIRSIN[tmn]:AIREXP[tmn][['Suave','Moderada','Severa'].indexOf(d.exp_aire)];
+  if(d.din_cond==='hielo'&&sinAire)avisos.push('E.060 exige aire incorporado para congelamiento y deshielo: cambie el «Tipo de concreto».');
+  const gc=req('mat_1_0'),gf=req('mat_2_0'),gg=req('mat_3_0'),hf=req('mat_2_3'),af=req('mat_2_4'),hg=req('mat_3_3'),ag=req('mat_3_4');
+  if([gc,gf,gg].some(x=>x<=0)||[hf,af,hg,ag].some(x=>x<0))throw Error('Pesos específicos, humedades y absorciones inválidos.');
+  const vC=cemento/(gc*1000),vA=agua/1000,vAir=aire/100,suma=vC+vA+vAir+vAd,vaa=1-suma;
+  if(vaa<=0)throw Error('Volumen de agregados no positivo.');
+  const volFino=vaa*X,volGrueso=vaa-volFino,fino=volFino*gf*1000,grueso=volGrueso*gg*1000;
+  const hum=corregirHumedad({agua:agua-aguaAd,hf,af,hg,ag},fino,grueso);
+  return {...hum,fc,s,n,stats,factor,su,fcMPa,fcr,cyl,cubo,seco,acRes,ac,cond,sulf,D,R,obj,pf,pg,comb,kf,kg,kObj,k,X,cons,agua0,agua,red:hay?red:0,dosis:hay?dosis:0,dens,aditivo,aguaAd,vAd,nomAd:ADIT[d.din_aditivo].n,hay,cemento,cementoSin,ahorro,bolsa,aire,gc,gf,gg,hf,af,hg,ag,vC,vA,vAir,suma,vaa,volFino,volGrueso,fino,grueso,avisos};
+ }
+
+ /* ---------- Gráfica y tablas ---------- */
+ function grafica(r){
+  const W=900,H=420,L=52,R=14,T=44,B=46,vis=SIEVE.map((x,i)=>i).filter(i=>SIEVE[i]<=r.D*1.01||(r.D===32&&SIEVE[i]===31.5));
+  const lo=Math.log10(0.25),hi=Math.log10(SIEVE[vis[vis.length-1]]);
+  const X=d=>L+(Math.log10(d)-lo)/(hi-lo)*(W-L-R),Y=v=>T+(100-v)/100*(H-T-B);
+  let g='';
+  for(let v=0;v<=100;v+=10)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#dce5ee"/><text x="'+(L-8)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="#557084">'+v+'</text>';
+  vis.forEach(i=>{g+='<line x1="'+X(SIEVE[i])+'" x2="'+X(SIEVE[i])+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#dce5ee"/><text x="'+X(SIEVE[i])+'" y="'+(H-B+16)+'" font-size="10" text-anchor="middle" fill="#557084">'+SIEVE[i]+'</text>';});
+  [['Curva A',r.R.A,'#7a869a','6 4'],['Curva B',r.R.B,'#b7791f','6 4'],['Curva C',r.R.C,'#8e44ad','6 4'],['Agregado fino',r.pf,'#1596d1',''],['Agregado grueso',r.pg,'#17924b',''],['Combinación',r.comb,'#111111','']].forEach(([n,v,c,dash],k)=>{
+   g+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(n==='Combinación'?3.2:2)+'" stroke-dasharray="'+dash+'" points="'+vis.map(i=>X(SIEVE[i])+','+Y(v[i])).join(' ')+'"/>';
+   const x=L+k*142;g+='<rect x="'+x+'" y="14" width="16" height="4" fill="'+c+'"/><text x="'+(x+21)+'" y="20" font-size="11" fill="#15243b">'+n+'</text>';
+  });
+  return '<svg class="curva-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Curvas DIN 1045-2">'+g+'<text x="'+(W/2)+'" y="'+(H-8)+'" font-size="12" text-anchor="middle" fill="#15243b">Abertura del tamiz (mm)</text><text transform="translate(14 '+(H/2)+') rotate(-90)" font-size="12" text-anchor="middle" fill="#15243b">% pasante</text></svg>';
+ }
+ const tablaDin=r=>'<div class="scroll">'+tabla(['Tamiz DIN (mm)','A','B','C','Objetivo','% fino','% grueso','Combinación'],SIEVE.map((x,i)=>[x,r.R.A[i],r.R.B[i],r.R.C[i],f(r.obj[i],1),f(r.pf[i]),f(r.pg[i]),'<strong>'+f(r.comb[i])+'</strong>']))+'</div>';
+ const materiales=r=>{const m=[['Cemento',r.cemento,'kg'],['Agua a añadir',r.aguaAnadir,'L'],['Agregado fino (húmedo)',r.finoHum,'kg'],['Agregado grueso (húmedo)',r.gruesoHum,'kg']];if(r.hay)m.push(['Aditivo',r.aditivo,'kg']);return m;};
+
+ function mostrar(){
+  try{
+   if(!form.reportValidity())return false;
+   const r=calc(Object.fromEntries(new FormData(form)));
+   out.innerHTML='<div class="notice"><strong>Resultado calculado</strong> · Método DIN 1045 adaptado a E.060. Revisar en laboratorio antes de uso en obra.</div>'
+    +'<div class="grid"><div><strong>f\'cr</strong><h2>'+f(r.fcr)+' kgf/cm²</h2></div><div><strong>Relación a/c</strong><h2>'+f(r.ac,3)+'</h2></div><div><strong>Módulo k</strong><h2>'+f(r.k)+'</h2></div><div><strong>Agregado fino</strong><h2>'+f(r.X*100)+' %</h2></div><div><strong>Cemento</strong><h2>'+f(r.cemento/r.bolsa)+' bolsas/m³</h2></div><div><strong>Ahorro de cemento por aditivo</strong><h2>'+f(r.ahorro)+' kg/m³</h2></div></div>'
+    +'<div class="scroll">'+tabla(['Material','Por m³','Por bolsa de '+f(r.bolsa,1)+' kg'],materiales(r).map(([n,x,u])=>[n,f(x)+' '+u,f(x*r.bolsa/r.cemento,u==='kg'&&n==='Aditivo'?3:2)+' '+u]))+'</div>'
+    +'<h3>Combinación de agregados</h3>'+grafica(r)+tablaDin(r)+r.avisos.map(a=>'<div class="notice" style="margin-top:8px">'+esc(a)+'</div>').join('');
+   out.dataset.ok='true';return true;
+  }catch(e){out.dataset.ok='false';out.innerHTML='<p style="color:#a33"><strong>No se puede calcular:</strong> '+esc(e.message)+'</p>';return false;}
+ }
+
+ /* ---------- Memoria ---------- */
+ function memoria(){
+  try{
+   if(!form.reportValidity())return false;
+   const d=Object.fromEntries(new FormData(form)),r=calc(d),t=calcTanda(d,r);
+   let n=0;const sec=(t2,c)=>'<h3>'+(++n)+'. '+t2+'</h3>'+c;
+   const fecha=(()=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d.fecha_informe||'');const x=m?new Date(+m[1],+m[2]-1,+m[3]):new Date();return x.toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'});})();
+   const titulo=esc(d.proyecto),sol=String(d.solicitante||'').trim();
+   let h='<div class="cover-page"><div class="cp-band"></div><div class="cp-top"><img class="cp-logo" src="'+esc(M.logo())+'" alt="Logotipo"><div class="cp-top-text"><strong>Informe técnico</strong>Diseño de mezclas de concreto</div></div>'
+    +'<div class="cp-main"><div class="cp-eyebrow">Memoria de cálculo · Método DIN 1045</div><h2>Diseño de Mezclas de Concreto</h2><div class="cp-rule"></div><p class="cp-project">'+titulo+'</p><p class="cp-spec">f\'c = '+f(r.fc,0)+' kgf/cm² · Elemento: '+esc(d.elemento)+' · Curva DIN '+r.D+' mm</p></div>'
+    +'<dl class="cp-data"><div class="cp-row"><dt>Proyecto</dt><dd>'+titulo+'</dd></div><div class="cp-row"><dt>Solicitante</dt><dd>'+(sol?esc(sol):'<span class="cp-blank">&nbsp;</span>')+'</dd></div><div class="cp-row"><dt>Fecha</dt><dd>'+esc(fecha)+'</dd></div></dl>'
+    +'<div class="cp-foot"><span>Sistema de Diseño de Mezclas · Versión 6</span><span>DIN 1045-2 · E.060</span></div></div>'+M.integrantes();
+   h+='<h3>Normas de referencia</h3>'+tabla(['Norma','Aplicación'],[['RNE E.060 (DS 010-2009-VIVIENDA)','f\'cr, durabilidad y contenido de aire'],['NTP 400.037 / NTP 400.012','Requisitos y granulometría de agregados'],['NTP 334.009 / 334.082 / 334.090','Cementos'],['NTP 339.088','Agua de mezcla'],['NTP 334.088','Aditivos químicos'],['NTP 339.035 / 339.034 / 339.183','Asentamiento, compresión y probetas'],['DIN 1045-2','Curvas granulométricas de referencia']]);
+   h+=sec('Resistencia promedio requerida (E.060, 5.3)',r.stats
+     ?lin('s corregida = '+f(r.s)+' × '+f(r.factor,3),'s corregida = '+f(r.su)+' kgf/cm²')+lin('f\'cr₁ = f\'c + 1,34 s','f\'cr₁ = '+f(r.fc+1.34*r.su)+' kgf/cm²')+lin(r.fcMPa<=35?'f\'cr₂ = f\'c + 2,33 s − 35':'f\'cr₂ = 0,9 f\'c + 2,33 s','f\'cr₂ = '+f(r.fcMPa<=35?r.fc+2.33*r.su-35:0.9*r.fc+2.33*r.su)+' kgf/cm²')+p('<strong>f\'cr = '+f(r.fcr)+' kgf/cm²</strong>')
+     :p('Sin datos estadísticos suficientes: E.060 Tabla 5.3 (1 MPa ≈ 10 kgf/cm²).')+lin('f\'c = '+f(r.fcMPa,1)+' MPa','f\'cr = '+f(r.fcr/10,1)+' MPa = '+f(r.fcr)+' kgf/cm²'));
+   h+=sec('Conversión a la base de las curvas de Walz',lin('f\'cr cilindro = '+f(r.fcr)+' × 0,0980665','f\'cr cilindro = '+f(r.cyl)+' MPa')+lin('f cubo (relación C cil/cubo, EN 206)','f cubo = '+f(r.cubo)+' MPa')+lin('f cubo seco = f cubo / 0,92','f cubo seco = '+f(r.cubo)+' / 0,92','f cubo seco = '+f(r.seco)+' MPa'));
+   h+=sec('Relación agua/cemento (Walz y E.060)',p('Cemento clase '+d.din_cem+'. Interpolación en la curva de Walz: a/c = <strong>'+f(r.acRes,3)+'</strong>.')+p('Límites E.060: '+r.cond[2]+(isFinite(r.cond[0])?' (a/c ≤ '+f(r.cond[0])+')':'')+'; sulfatos: '+esc(d.sulfatos)+(r.sulf[1]?' (a/c ≤ '+f(r.sulf[0])+')':'')+'.')+lin('a/c adoptada = '+f(r.ac,3)));
+   h+=sec('Granulometría y curvas DIN 1045-2',p('Los % pasantes en tamices DIN se interpolan en escala logarítmica desde los tamices ASTM (NTP 400.012).')+tablaDin(r)+grafica(r));
+   h+=sec('Módulo k y proporción de agregados',lin('k = (900 − Σ % pasante en 9 tamices) / 100','k fino = '+f(r.kf),'k grueso = '+f(r.kg),'k objetivo = '+f(r.kObj))
+     +lin('X fino = (k grueso − k objetivo) / (k grueso − k fino)','X fino = ('+f(r.kg)+' − '+f(r.kObj)+') / ('+f(r.kg)+' − '+f(r.kf)+')','X fino = '+f(r.X*100)+' %')+lin('X grueso = '+f((1-r.X)*100)+' %','k de la combinación = '+f(r.k)));
+   h+=sec('Demanda de agua',p('Consistencia '+r.cons[1]+' (asentamiento '+f(d.asentamiento)+' cm). Ajuste por agregado: '+f(d.din_ajuste)+' L/m³.')+lin('w = '+r.cons[0]+' / (k + 3) + ajuste','w = '+r.cons[0]+' / ('+f(r.k)+' + 3) + '+f(d.din_ajuste),'w = '+f(r.agua0)+' L/m³'));
+   h+=sec('Aditivo y optimización del cemento',p(esc(r.nomAd)+'. Reducción de agua '+f(r.red,1)+' %, dosis '+f(r.dosis)+' %.')+lin('Agua = '+f(r.agua0)+' × (1 − '+f(r.red,1)+' / 100)','Agua = '+f(r.agua)+' L/m³')+lin('Cemento = agua / (a/c)  (mínimo '+f(d.din_cmin,0)+')','Cemento = '+f(r.cemento)+' kg/m³ = '+f(r.cemento/r.bolsa)+' bolsas')+(r.hay?lin('Aditivo = '+f(r.cemento)+' × '+f(r.dosis)+' / 100','Aditivo = '+f(r.aditivo,3)+' kg/m³','Agua contenida en el aditivo considerada = '+f(r.aguaAd)+' L'):'')+lin('Cemento sin aditivo = '+f(r.cementoSin)+' kg/m³','Ahorro = '+f(r.ahorro)+' kg/m³'));
+   h+=sec('Volúmenes absolutos',tabla(['Componente','Volumen (m³)'],[['Cemento',f(r.vC,4)],['Agua',f(r.vA,4)],['Aire ('+f(r.aire,1)+' %)',f(r.vAir,4)],['Aditivo',f(r.vAd,4)],['<strong>Suma</strong>',f(r.suma,4)]])+lin('V agregados = 1 − '+f(r.suma,4),'V agregados = '+f(r.vaa,4)+' m³'));
+   h+=sec('Pesos secos de los agregados',lin('AF = '+f(r.vaa,4)+' × '+f(r.X,4)+' × '+f(r.gf,3)+' × 1000','AF = '+f(r.fino)+' kg/m³')+lin('AG = '+f(r.vaa,4)+' × '+f(1-r.X,4)+' × '+f(r.gg,3)+' × 1000','AG = '+f(r.grueso)+' kg/m³'));
+   const wf=r.fino*(r.hf-r.af)/100,wg=r.grueso*(r.hg-r.ag)/100;
+   h+=sec('Corrección por humedad y absorción',lin('AF húmedo = '+f(r.finoHum)+' kg/m³','AG húmedo = '+f(r.gruesoHum)+' kg/m³')+lin('Aporte AF = '+f(wf)+' L','Aporte AG = '+f(wg)+' L')+lin('Agua a añadir = '+f(r.agua)+' − ('+f(wf)+') − ('+f(wg)+') − '+f(r.aguaAd),'Agua a añadir = '+f(r.aguaAnadir)+' L/m³'));
+   const mats=materiales(r);
+   h+=sec('Proporciones finales',lin('Seca C : AF : AG = 1 : '+f(r.fino/r.cemento,3)+' : '+f(r.grueso/r.cemento,3))+lin('Húmeda C : AF : AG = 1 : '+f(r.finoHum/r.cemento,3)+' : '+f(r.gruesoHum/r.cemento,3))+tabla(['Material','Por m³','Por bolsa'],mats.map(([a,x,u])=>[a,f(x)+' '+u,f(x*r.bolsa/r.cemento,3)+' '+u])));
+   const cub=x=>x!=null?f(x/28.3168)+' cubetas ('+f(x,1)+' L)':'<span class="muted">Falta P.U.S.</span>';
+   h+=sec('Cantidades por tanda',t.error?p('<strong>No se pudo calcular:</strong> '+esc(t.error))
+     :lin('Bolsas requeridas = '+f(t.blsReq,3),'Bolsas por tanda = '+t.blsTanda,'Concreto por tanda = '+f(t.volTanda,4)+' m³')+tabla(['Material','Cantidad por tanda','Control en obra'],[['Cemento',f(t.cementoT)+' kg',t.blsTanda+' bolsa(s)'],['Agua',f(t.aguaT)+' L',f(t.aguaT)+' L'],['Agregado fino',f(t.finoT)+' kg',cub(t.volFinoT)],['Agregado grueso',f(t.gruesoT)+' kg',cub(t.volGruesoT)]].concat(r.hay?[['Aditivo',f(t.cementoT*r.dosis/100,3)+' kg',f(t.cementoT*r.dosis/100/r.dens,3)+' L']]:[])));
+   const porVol=(v,etq)=>tabla(['Material',etq,'+ 5 %','+ 10 %'],mats.map(([a,x,u])=>[a,f(x*v,3)+' '+u,f(x*v*1.05,3)+' '+u,f(x*v*1.1,3)+' '+u]));
+   const vP=Math.PI*0.15*0.15/4*0.3,nP=Math.max(1,Math.floor(Number(d.n_probetas)||1)),met=Math.max(0,Number(d.metrado)||0);
+   h+=sec('Dosificación para probetas 15 × 30 cm',lin('V probeta = '+f(vP,6)+' m³',nP+' probeta(s): V = '+f(nP*vP,6)+' m³')+porVol(nP*vP,nP+' probeta(s)'));
+   if(met>0)h+=sec('Cantidad de materiales para el metrado',lin('Metrado = '+f(met,3)+' m³')+porVol(met,f(met,3)+' m³')+lin('Cemento + 5 % = '+Math.ceil(r.cemento*met*1.05/r.bolsa-1e-9)+' bolsas','Cemento + 10 % = '+Math.ceil(r.cemento*met*1.1/r.bolsa-1e-9)+' bolsas'));
+   h+=r.avisos.map(a=>p('<span class="muted">'+esc(a)+'</span>')).join('');
+   h+='<div class="warning"><strong>Observaciones técnicas.</strong> Adaptación académica del método alemán al contexto peruano: la clase de cemento europea, la conversión cilindro–cubo y las curvas de Walz son aproximaciones para cementos NTP. Verificar con mezclas de prueba.</div><div class="report-footer">Fuentes: VDZ, Zement-Merkblatt B2 (curvas DIN 1045-2, demanda de agua) y B20; Heidelberg Materials, Betontechnische Daten 2022 (curvas de Walz); RNE E.060.</div>';
+   rep.innerHTML=h;mem.classList.add('visible');generado=true;status.textContent='Memoria generada con los datos actuales.';status.style.color='#13714c';return true;
+  }catch(e){generado=false;mem.classList.remove('visible');status.textContent='No se pudo generar la memoria: '+e.message;status.style.color='#a33';return false;}
+ }
+ const desviar=(id,fn)=>{const b=$(id),orig=b.onclick;b.onclick=function(e){return esDin()?fn():orig.call(this,e);};};
+ desviar('calculate',mostrar);
+ desviar('printResult',()=>{if(mostrar())window.print();});
+ desviar('generateReport',()=>{if(memoria())mem.scrollIntoView({behavior:'smooth'});});
+ desviar('refreshReport',memoria);
+ desviar('pdfReport',()=>{if(memoria())window.print();});
+ form.addEventListener('input',()=>{if(esDin()&&generado){generado=false;status.textContent='Los datos cambiaron: actualice la memoria antes de exportar.';status.style.color='#a45c0b';}});
+})();
+</script>
+<!-- ===== FIN MÉTODO DIN 1045 ===== -->
+<style>
+/* DISEÑO DE LA PANTALLA DE SELECCIÓN DE MÉTODO */
+#metodoScreen h2{font-family:Cambria,Georgia,serif;font-weight:700;font-size:22px}
+#metodoScreen .ms-intro{font-family:Cambria,Georgia,serif;font-style:italic;font-size:16px}
+.method-card{align-items:stretch;gap:0;padding:0;overflow:hidden;border:1.5px solid #b4c6da;border-right-color:#7f9bbd;border-bottom-color:#7f9bbd;box-shadow:4px 4px 0 #8fa9c8,7px 9px 16px #0a224026;background-color:#f8fbff;background-image:linear-gradient(#1876d21a 1px,transparent 1px),linear-gradient(90deg,#1876d21a 1px,transparent 1px);background-size:16px 16px}
+.method-card:hover{border-color:#1876d2;box-shadow:6px 6px 0 #5f86b8,10px 14px 22px #0a224040}
+.method-card:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #8fa9c8}
+.method-card.active{border-color:#1876d2;box-shadow:0 0 0 3px #1876d240,4px 4px 0 #5f86b8}
+.method-card .mc-tag{background:#0a2240;color:#8ecbff;padding:15px 18px 0}
+.method-card strong{background:#0a2240;color:#fff;font-family:Cambria,Georgia,serif;font-size:19px;padding:5px 18px 13px;min-height:93px;border-bottom:4px solid #1876d2}
+.method-card .mc-desc{font-style:italic;color:#1d3550;padding:14px 18px}
+.method-card .mc-req{margin:auto 14px 14px;background:#8ecbff;color:#000;font-family:Cambria,Georgia,serif;font-weight:700;font-size:13px;line-height:1.4;padding:8px 10px}
+</style>
+</body></html>
