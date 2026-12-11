@@ -89,6 +89,17 @@ header .marca span, header nav a:hover { color: #34c29f; }
 .franja li { background: #141414; color: #f2f2f2; border-bottom-color: #34c29f; }
 footer { background: #000; border-top: 1px solid #2c2c2c; }
 
+/* Pestañas de especialidades */
+.franja li { padding: 0; display: flex; }
+.franja a { flex: 1; padding: 18px 12px; transition: background .15s, color .15s; }
+.franja a:hover { background: #242424; color: #34c29f; }
+.franja a[aria-current="page"] { background: #34c29f; color: #04140f; }
+.cabeza { background: linear-gradient(rgba(0, 0, 0, .65), rgba(0, 0, 0, .75)), url("portada.jpg") center 55% / cover no-repeat; color: #fff; }
+.cabeza .ancho { padding-top: 56px; padding-bottom: 72px; }
+.cabeza .entrada { margin-bottom: 0; }
+.vacio { text-align: center; border: 1px dashed var(--borde); border-radius: 14px; padding: 48px 24px; }
+.vacio p { color: var(--suave); margin: 8px 0 24px; }
+
 @media (max-width: 760px) {
   .portada { background-position: center; }
   .portada .ancho { padding-top: 48px; padding-bottom: 64px; }
